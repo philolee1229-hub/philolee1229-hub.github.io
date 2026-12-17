@@ -24,4 +24,5 @@ jobs:
           git add videos.json
           if [ -f blogs.json ]; then git add blogs.json; fi
           if [ -f profiles.json ]; then git add profiles.json; fi
+          if [ -d avatars ]; then git add avatars; fi
           git diff --cached --quiet || (git commit -m "새 콘텐츠 불러오기" && git push)

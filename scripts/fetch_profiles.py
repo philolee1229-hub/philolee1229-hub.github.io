@@ -40,6 +40,15 @@ def main():
                     out[url] = {"name": name or prev.get("name", ""), "img": img if img.startswith("https://") else prev.get("img", "")}
             except Exception as ex:
                 print("profile failed", url, ex, file=sys.stderr)
+    av = ROOT / "avatars"; av.mkdir(exist_ok=True)
+    for i, (u, v) in enumerate(out.items()):
+        if v.get("img", "").startswith("https://yt3."):
+            try:
+                req = urllib.request.Request(re.sub(r"=s\d+", "=s240", v["img"]), headers=UA)
+                (av / f"yt{i}.jpg").write_bytes(urllib.request.urlopen(req, timeout=30).read())
+                v["local"] = f"avatars/yt{i}.jpg"
+            except Exception as ex:
+                print("avatar failed", u, ex, file=sys.stderr)
     out_p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(out, ensure_ascii=False)[:600])
 
