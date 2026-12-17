@@ -163,7 +163,7 @@ function view(){
     else return '';
     return `<section><h2>${esc(s.title)}</h2>${body}</section>`;
   }).join('');
-  app.innerHTML=`<main><header><h1>${esc(c.name)}</h1>${c.intro?`<p class="intro">${esc(c.intro)}</p>`:''}${accts.length?`<nav class="accts">${['video','insta','blog'].map(k=>{const L=accts.filter(a=>plat(a.url)===k);return L.length?`<div class="pf">${ICON[k]}<div class="pfa">${L.map(acctChip).join('')}</div></div>`:''}).join('')}</nav>`:''}</header>${secs}<footer><span>${esc(c.name)}</span>${HOSTED&&location.hash!=='#edit'?'':'<button class="lnk" id="openEd">편집</button>'}</footer></main><div id="ed" hidden></div>`;
+  app.innerHTML=`<main><header><h1>${esc(c.name)}</h1>${c.intro?`<p class="intro">${esc(c.intro)}</p>`:''}${accts.length?`<nav class="accts">${['video','insta','blog'].map(k=>{const L=accts.filter(a=>plat(a.url)===k);return L.length?`<div class="pf">${ICON[k]}<div class="pfa">${L.map(acctChip).join('')}</div></div>`:''}).join('')}</nav>`:''}</header>${secs}<footer><span>${esc(c.name)}</span>${(HOSTED&&location.hash!=='#edit')||c.locked?'':'<button class="lnk" id="openEd">편집</button>'}</footer></main><div id="ed" hidden></div>`;
   if(draft)editor();
 }
 
@@ -172,6 +172,7 @@ function editor(){
   ed.hidden=false;document.body.style.overflow='hidden';
   ed.innerHTML=`<div class="ew"><div class="etop"><strong>편집</strong><div class="row"><button class="btn ghost" data-a="cancel">닫기</button><button class="btn" data-a="save">저장</button></div></div>
   ${note?`<p class="msg">${esc(note)}</p>`:''}
+  ${HOSTED?ghBox():''}
   <label class="f">이름<input type="text" id="e-name" value="${esc(d.name)}"></label>
   <label class="f">소개 한 줄<input type="text" id="e-intro" value="${esc(d.intro)}"></label>
   <p class="sub" style="margin-top:28px">순서와 보이기</p>
@@ -235,6 +236,29 @@ function build(c){
   return '<!DOCTYPE html>\n<html lang="ko"><head>\n<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<title>'+esc(c.name)+'</title>\n<meta name="claude:search" content="'+esc(head?head.content:'')+'">\n<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">\n<style id="css">'+css+'</style></head><body>\n<div id="app"><main><header><h1>'+esc(c.name)+'</h1></header></main></div>\n<script id="cfg" type="application/json">'+JSON.stringify(c).replace(/</g,'\\u003c')+'<\/script>\n<script id="appjs">'+js+'<\/script>\n</body></html>';
 }
 
+const REPO='philolee1229-hub/philolee1229-hub.github.io';
+const ghTok=()=>{try{return localStorage.getItem('hub-gh')||''}catch(e){return''}};
+function ghBox(){
+  const t=ghTok();
+  return `<div class="sec"><p class="sub" style="margin:0 0 8px">바로 저장</p>${t?`<p class="sub" style="margin:0 0 10px">이 기기에 열쇠(토큰)가 들어 있어요. 저장을 누르면 사이트에 바로 반영돼요.</p><div class="row"><button class="btn ghost" data-a="tokdel">열쇠 지우기</button><button class="btn ghost" data-a="lock">편집 잠그기</button></div>`:`<p class="sub" style="margin:0 0 10px">GitHub 열쇠(토큰)를 넣으면 저장이 사이트에 바로 반영돼요. 이 기기 브라우저에만 보관돼요.</p><div class="row"><input type="password" class="grow" id="e-tok" placeholder="github_pat_로 시작하는 열쇠" autocomplete="off"><button class="btn ghost" data-a="tokset">넣기</button></div>`}</div>`;
+}
+const b64=t=>{const u=new TextEncoder().encode(t);let b='';for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(b)};
+async function ghPut(obj,msg){
+  const t=ghTok(),url='https://api.github.com/repos/'+REPO+'/contents/config.json',h={Authorization:'Bearer '+t,Accept:'application/vnd.github+json'};
+  for(let k=0;k<2;k++){
+    const g=await fetch(url+'?ref=main',{headers:h,cache:'no-store'});
+    if(g.status===401||g.status===403||g.status===404)throw 'auth';
+    if(!g.ok)throw 'net';
+    const sha=(await g.json()).sha;
+    const p=await fetch(url,{method:'PUT',headers:h,body:JSON.stringify({message:msg,content:b64(JSON.stringify(obj,null,1)+'\n'),sha,branch:'main'})});
+    if(p.ok)return;
+    if(p.status===401||p.status===403)throw 'auth';
+    if(p.status!==409&&p.status!==422)throw 'net';
+  }
+  throw 'net';
+}
+const ghErr=e=>e==='auth'?'열쇠가 맞지 않거나 지워졌어요. 열쇠를 다시 넣어 주세요.':'저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.';
+let confirmLock=0;
 async function save(){
   grab();
   const next=JSON.parse(JSON.stringify(draft));
@@ -246,6 +270,13 @@ async function save(){
       note=/not_writer|not_granted/.test(m)?'이 페이지는 주인만 고칠 수 있어요.':/conflict/.test(m)?'다른 곳에서 먼저 저장했어요. 다시 열어 고쳐 주세요.':'저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.';
       editor();return;
     }
+  }
+  if(HOSTED&&ghTok()){
+    try{await ghPut(stripFeed(next),'사이트 설정 저장');
+      try{localStorage.setItem('hub-cfg',JSON.stringify(next));localStorage.setItem('hub-cfg-at',String(Date.now()))}catch(e){}
+      cfg=next;view();note='저장했어요. 1~2분 뒤 사이트에 보여요.';editor();
+    }catch(e){note=ghErr(e);editor()}
+    return;
   }
   if(HOSTED){
     const txt=JSON.stringify(stripFeed(next),null,1);
@@ -267,6 +298,11 @@ document.addEventListener('click',e=>{
   if(!draft)return;
   grab();
   const S=draft.sections;
+  if(b.dataset.a==='tokset'){const v=(document.getElementById('e-tok')||{}).value||'';if(v.trim()){try{localStorage.setItem('hub-gh',v.trim())}catch(e){}note='열쇠를 넣었어요. 이제 저장하면 바로 반영돼요.'}editor();return}
+  if(b.dataset.a==='tokdel'){try{localStorage.removeItem('hub-gh')}catch(e){}note='이 기기에서 열쇠를 지웠어요.';editor();return}
+  if(b.dataset.a==='lock'){if(!confirmLock){confirmLock=1;note='한 번 더 누르면 잠가요. 잠그면 사이트에서 편집 화면이 열리지 않아요.';editor();return}
+    confirmLock=0;const next=JSON.parse(JSON.stringify(draft));next.locked=true;note='잠그는 중이에요…';editor();
+    ghPut(stripFeed(next),'편집 잠그기').then(()=>{try{localStorage.removeItem('hub-gh');localStorage.removeItem('hub-cfg');localStorage.removeItem('hub-cfg-at')}catch(e){}cfg=next;draft=null;document.body.style.overflow='';document.getElementById('ed').hidden=true;history.replaceState(null,'',location.pathname);view()}).catch(e=>{note=ghErr(e);editor()});return}
   if(b.dataset.a==='cancel'){draft=null;document.body.style.overflow='';document.getElementById('ed').hidden=true;return}
   if(b.dataset.a==='save'){save();return}
   if(b.dataset.mv){swap(S,+b.dataset.mv,+b.dataset.d)}
@@ -315,7 +351,7 @@ function mergeBlogs(list){
 }
 async function loadHosted(){
   try{const r=await fetch('config.json',{cache:'no-store'});if(r.ok)cfg=await r.json()}catch(e){}
-  if(location.hash==='#edit'){try{const l=localStorage.getItem('hub-cfg');if(l)cfg=stripFeed(JSON.parse(l))}catch(e){}}
+  if(location.hash==='#edit'&&!cfg.locked){try{const l=localStorage.getItem('hub-cfg'),at=+localStorage.getItem('hub-cfg-at')||0;if(l&&(!at||Date.now()-at<6e5))cfg=stripFeed(JSON.parse(l))}catch(e){}}
   try{const r=await fetch('videos.json',{cache:'no-store'});if(r.ok)mergeFeed((await r.json()).videos)}catch(e){}
   try{const r=await fetch('blogs.json',{cache:'no-store'});if(r.ok)mergeBlogs((await r.json()).posts)}catch(e){}
   try{const r=await fetch('profiles.json',{cache:'no-store'});if(r.ok)PROF=await r.json()}catch(e){}
@@ -327,7 +363,7 @@ function start(data){
   if(data&&data.draft){draft=data.draft;open=data.open||{}}
   view();
 }
-if(HOSTED)addEventListener('hashchange',()=>{if(location.hash==='#edit'){view();draft=JSON.parse(JSON.stringify(cfg));note='';editor()}else view()});
+if(HOSTED)addEventListener('hashchange',()=>{if(location.hash==='#edit'&&!cfg.locked){view();draft=JSON.parse(JSON.stringify(cfg));note='';editor()}else view()});
 window.claude?.hot?.snapshot?.(()=>{grab();return{draft,open}});
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
