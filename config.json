@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "name": "이희승",
+ "intro": "배우고, 생각하고, 만드는 사람",
+ "sections": [
+  {
+   "id": "video",
+   "kind": "video",
+   "title": "영상",
+   "show": true,
+   "accounts": [
+    {
+     "label": "YouTube @pianiko",
+     "url": "https://www.youtube.com/@pianiko"
+    },
+    {
+     "label": "YouTube @philoleee",
+     "url": "https://www.youtube.com/@philoleee"
+    },
+    {
+     "label": "YouTube @노베에서인서울",
+     "url": "https://www.youtube.com/@노베에서인서울"
+    }
+   ],
+   "projects": [],
+   "items": []
+  },
+  {
+   "id": "insta",
+   "kind": "insta",
+   "title": "인스타그램",
+   "show": true,
+   "accounts": [
+    {
+     "label": "Instagram @philoleeee",
+     "url": "https://www.instagram.com/philoleeee/"
+    },
+    {
+     "label": "Instagram @pianiko47",
+     "url": "https://www.instagram.com/pianiko47/"
+    }
+   ],
+   "items": []
+  },
+  {
+   "id": "blog",
+   "kind": "blog",
+   "title": "글",
+   "show": true,
+   "accounts": [
+    {
+     "label": "블로그 philoleee",
+     "url": "https://blog.naver.com/philoleee"
+    },
+    {
+     "label": "블로그 nobase_inseoul",
+     "url": "https://blog.naver.com/nobase_inseoul"
+    }
+   ],
+   "items": []
+  },
+  {
+   "id": "made",
+   "kind": "made",
+   "title": "만든 것",
+   "show": true,
+   "accounts": [],
+   "items": []
+  }
+ ]
+}
