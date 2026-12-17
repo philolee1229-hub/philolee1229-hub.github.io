@@ -40,7 +40,8 @@ def main():
                 vid = e.findtext("yt:videoId", default="", namespaces=NS)
                 if not re.fullmatch(r"[\w-]{11}", vid):
                     continue
-                old[vid] = {"id": vid, "title": e.findtext("a:title", default="", namespaces=NS),
+                link = (e.find("a:link", NS).get("href") if e.find("a:link", NS) is not None else "")
+                old[vid] = {"id": vid, "title": e.findtext("a:title", default="", namespaces=NS), "short": "/shorts/" in link,
                             "published": e.findtext("a:published", default="", namespaces=NS), "channel": handle}
             ok += 1
         except Exception as ex:

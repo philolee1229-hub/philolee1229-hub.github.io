@@ -42,7 +42,7 @@ a.card:hover{border-color:var(--ink)}
 .ph span{color:var(--mute);font-size:13px;white-space:nowrap}
 .pd{margin:4px 0 0;color:var(--mute);font-size:14px}
 .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 0 6px;scrollbar-width:thin}
-.rail>*{flex:0 0 min(260px,78%);scroll-snap-align:start}
+.rail>*{flex:0 0 min(260px,78%);scroll-snap-align:start}.rail>.short,.rail>div:has(>.short){flex-basis:min(160px,44%)}.media.short .box{aspect-ratio:9/16}.media .box{background:#000}
 .nav{display:flex;gap:6px}
 .nav button{min-width:36px;min-height:36px;border:1px solid var(--line);background:none;border-radius:8px;cursor:pointer}
 .ep{position:absolute;left:10px;top:8px;font-size:12px;color:var(--mute)}
@@ -105,8 +105,9 @@ function cardBase(s,it,n){
     const id=ytId(u);
     if(EMBED&&id){
       const k=s.id+'|'+it.url;
-      const box=playing[k]?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${t}"></iframe>`:`<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">`;
-      return `<div class="card media"><button class="box" data-play="${esc(k)}" style="border:0;width:100%;padding:0;cursor:pointer" aria-label="${t} 재생">${box}</button><div class="tx"><b>${t}</b>${d}</div></div>`;
+      const sh=it.short||/\/shorts\//.test(u);
+      const box=playing[k]?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${t}"></iframe>`:`<img src="https://i.ytimg.com/vi/${id}/${sh?'oardefault':'hq720'}.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'" alt="" loading="lazy">`;
+      return `<div class="card media${sh?' short':''}"><button class="box" data-play="${esc(k)}" style="border:0;width:100%;padding:0;cursor:pointer" aria-label="${t} 재생">${box}</button><div class="tx"><b>${t}</b>${d}</div></div>`;
     }
     return `<a class="card media" href="${esc(u)}" target="_blank" rel="noopener"><div class="box">${n?`<span class="ep">${n}화</span>`:''}<span class="play"></span></div><div class="tx"><b>${t}</b>${d}<small>${out.video} ↗</small></div></a>`;
   }
@@ -289,7 +290,7 @@ function stripFeed(c){c=JSON.parse(JSON.stringify(c));c.sections.forEach(s=>{s.i
 function mergeFeed(list){
   const s=cfg.sections.find(x=>x.kind==='video');if(!s||!Array.isArray(list))return;
   const seen=new Set([...s.items,...(s.projects||[]).flatMap(p=>p.items)].map(i=>ytId(i.url)));
-  list.forEach(v=>{if(v&&/^[\w-]{11}$/.test(v.id)&&!seen.has(v.id)){seen.add(v.id);s.items.push({url:'https://www.youtube.com/watch?v='+v.id,title:String(v.title||''),ch:String(v.channel||''),feed:1})}});
+  list.forEach(v=>{if(v&&/^[\w-]{11}$/.test(v.id)&&!seen.has(v.id)){seen.add(v.id);s.items.push({url:'https://www.youtube.com/watch?v='+v.id,title:String(v.title||''),ch:String(v.channel||''),short:!!v.short,feed:1})}});
 }
 function mergeBlogs(list){
   const s=cfg.sections.find(x=>x.kind==='blog');if(!s||!Array.isArray(list))return;
