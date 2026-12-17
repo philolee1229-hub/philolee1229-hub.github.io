@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>이희승</title>
+<title>필로소퍼리</title>
 <meta name="claude:search" content="한 사람의 유튜브 영상, 인스타그램 게시물, 블로그 글과 직접 만든 것을 한 페이지에 모은 개인 허브 사이트입니다. 방문자는 이름과 한 줄 소개, 그 아래 종류별 콘텐츠를 봅니다. 주인은 편집에서 무엇을 어떤 순서로 보여줄지, 무엇을 숨길지 고릅니다. 흰 바탕에 검은 글씨의 단정한 링크 모음, 링크인바이오 같은 페이지입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -16,7 +16,13 @@ main{max-width:760px;margin:0 auto;padding:56px 20px 80px}
 header{padding-bottom:36px;border-bottom:1px solid var(--line)}
 h1{font-size:clamp(36px,8vw,52px);line-height:1.05;margin:0 0 14px;font-weight:700;letter-spacing:-.02em}
 .intro{font-size:18px;color:var(--mute);margin:0}
-.accts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px}
+.accts{display:grid;gap:14px;margin-top:26px}
+.pf{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pf>svg{width:34px;height:34px;flex:none}
+.pfa{display:flex;flex-wrap:wrap;gap:8px}
+.pfa a{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:4px 14px 4px 4px;font-size:14px;color:var(--ink)!important;min-height:44px}
+.pfa a:hover{border-color:var(--ink)}
+.pfa img,.pfa i{width:34px;height:34px;border-radius:50%;object-fit:cover;background:var(--soft);flex:none;display:grid;place-items:center;font-style:normal;font-size:13px;color:var(--mute)}
 .accts a{text-decoration:none;color:var(--mute)}.accts a:hover{color:var(--ink)}
 section{padding-top:44px}
 h2{font-size:15px;font-weight:500;color:var(--mute);margin:0 0 16px}
@@ -81,7 +87,7 @@ textarea{min-height:64px;resize:vertical}
 details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-size:14px;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<div id="app"><main><header><h1>이희승</h1></header></main></div>
+<div id="app"><main><header><h1>필로소퍼리</h1></header></main></div>
 <script id="cfg" type="application/json">{"v":1,"name":"이희승","intro":"배우고, 생각하고, 만드는 사람","sections":[{"id":"video","kind":"video","title":"영상","show":true,"accounts":[{"label":"YouTube @pianiko","url":"https://www.youtube.com/@pianiko"},{"label":"YouTube @philoleee","url":"https://www.youtube.com/@philoleee"},{"label":"YouTube @노베에서인서울","url":"https://www.youtube.com/@노베에서인서울"}],"projects":[],"items":[]},{"id":"insta","kind":"insta","title":"인스타그램","show":true,"accounts":[{"label":"Instagram @philoleeee","url":"https://www.instagram.com/philoleeee/"},{"label":"Instagram @pianiko47","url":"https://www.instagram.com/pianiko47/"}],"items":[]},{"id":"blog","kind":"blog","title":"글","show":true,"accounts":[{"label":"블로그 philoleee","url":"https://blog.naver.com/philoleee"},{"label":"블로그 nobase_inseoul","url":"https://blog.naver.com/nobase_inseoul"}],"items":[]},{"id":"made","kind":"made","title":"만든 것","show":true,"accounts":[],"items":[]}]}</script>
 <script id="appjs">
 {
@@ -127,6 +133,16 @@ function reader(url){
   rd.scrollTop=0;
 }
 
+const ICON={
+ video:'<svg viewBox="0 0 34 34" aria-label="YouTube"><rect x="1" y="6" width="32" height="22" rx="7" fill="#FF0000"/><path d="M14 12v10l8.5-5z" fill="#fff"/></svg>',
+ insta:'<svg viewBox="0 0 34 34" aria-label="Instagram"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="1" y="1" width="32" height="32" rx="9" fill="url(#ig)"/><rect x="8" y="8" width="18" height="18" rx="5.5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="17" cy="17" r="4.3" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="23" cy="11" r="1.5" fill="#fff"/></svg>',
+ blog:'<svg viewBox="0 0 34 34" aria-label="Naver Blog"><rect x="1" y="1" width="32" height="32" rx="9" fill="#03C75A"/><text x="17" y="22.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#fff">blog</text></svg>'};
+let PROF={};
+const plat=u=>/youtube\.com|youtu\.be/.test(u)?'video':/instagram\.com/.test(u)?'insta':/blog\.naver\.com/.test(u)?'blog':'';
+function acctChip(a){
+  const p=PROF[a.url]||{},nm=p.name||a.label.replace(/^(YouTube|Instagram|블로그)\s*/,''),im=safe(p.img);
+  return `<a href="${esc(a.url)}" target="_blank" rel="noopener">${im?`<img src="${esc(im)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<i>${esc((nm.replace(/^@/,'')[0]||'?').toUpperCase())}</i>`}<span>${esc(nm)}</span></a>`;
+}
 function view(){
   const c=cfg;
   const accts=c.sections.filter(s=>s.show).flatMap(s=>s.accounts).filter(a=>safe(a.url));
@@ -147,7 +163,7 @@ function view(){
     else return '';
     return `<section><h2>${esc(s.title)}</h2>${body}</section>`;
   }).join('');
-  app.innerHTML=`<main><header><h1>${esc(c.name)}</h1>${c.intro?`<p class="intro">${esc(c.intro)}</p>`:''}${accts.length?`<nav class="accts">${accts.map(a=>`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.label)}</a>`).join('')}</nav>`:''}</header>${secs}<footer><span>${esc(c.name)}</span>${HOSTED&&location.hash!=='#edit'?'':'<button class="lnk" id="openEd">편집</button>'}</footer></main><div id="ed" hidden></div>`;
+  app.innerHTML=`<main><header><h1>${esc(c.name)}</h1>${c.intro?`<p class="intro">${esc(c.intro)}</p>`:''}${accts.length?`<nav class="accts">${['video','insta','blog'].map(k=>{const L=accts.filter(a=>plat(a.url)===k);return L.length?`<div class="pf">${ICON[k]}<div class="pfa">${L.map(acctChip).join('')}</div></div>`:''}).join('')}</nav>`:''}</header>${secs}<footer><span>${esc(c.name)}</span>${HOSTED&&location.hash!=='#edit'?'':'<button class="lnk" id="openEd">편집</button>'}</footer></main><div id="ed" hidden></div>`;
   if(draft)editor();
 }
 
@@ -302,6 +318,7 @@ async function loadHosted(){
   if(location.hash==='#edit'){try{const l=localStorage.getItem('hub-cfg');if(l)cfg=stripFeed(JSON.parse(l))}catch(e){}}
   try{const r=await fetch('videos.json',{cache:'no-store'});if(r.ok)mergeFeed((await r.json()).videos)}catch(e){}
   try{const r=await fetch('blogs.json',{cache:'no-store'});if(r.ok)mergeBlogs((await r.json()).posts)}catch(e){}
+  try{const r=await fetch('profiles.json',{cache:'no-store'});if(r.ok)PROF=await r.json()}catch(e){}
   view();
 }
 function start(data){
