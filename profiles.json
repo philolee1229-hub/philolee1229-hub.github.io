@@ -1,15 +1,18 @@
 {
  "https://www.youtube.com/@pianiko": {
   "name": "필로리",
-  "img": "https://yt3.googleusercontent.com/nqGVYoAChnHd3tVIWpgbbpeFNzcriPznlpmszVPAc7QwMaQ66RpmcraYc4BOVvCvfrCyynHswA=s900-c-k-c0x00ffffff-no-rj"
+  "img": "https://yt3.googleusercontent.com/nqGVYoAChnHd3tVIWpgbbpeFNzcriPznlpmszVPAc7QwMaQ66RpmcraYc4BOVvCvfrCyynHswA=s900-c-k-c0x00ffffff-no-rj",
+  "local": "avatars/yt0.jpg"
  },
  "https://www.youtube.com/@philoleee": {
   "name": "필로리",
-  "img": "https://yt3.googleusercontent.com/e-R6_gX3fsekb5mg1h5UubYJ8Hjz2Q62YrwxQOna-7TtJEfHBEAkBoPUt7j-KV8wh3bGYcKHrw=s900-c-k-c0x00ffffff-no-rj"
+  "img": "https://yt3.googleusercontent.com/e-R6_gX3fsekb5mg1h5UubYJ8Hjz2Q62YrwxQOna-7TtJEfHBEAkBoPUt7j-KV8wh3bGYcKHrw=s900-c-k-c0x00ffffff-no-rj",
+  "local": "avatars/yt1.jpg"
  },
  "https://www.youtube.com/@노베에서인서울": {
   "name": "노베에서 인서울",
-  "img": "https://yt3.googleusercontent.com/3VjJEizsWUyNHOhRPkazMs6xlM-yjHAP7opYCm8OL7GaCTNCbMqpaWOJMPXGFopbQMc_Xlce=s900-c-k-c0x00ffffff-no-rj"
+  "img": "https://yt3.googleusercontent.com/3VjJEizsWUyNHOhRPkazMs6xlM-yjHAP7opYCm8OL7GaCTNCbMqpaWOJMPXGFopbQMc_Xlce=s900-c-k-c0x00ffffff-no-rj",
+  "local": "avatars/yt2.jpg"
  },
  "https://blog.naver.com/philoleee": {
   "name": "필로리의 생각들",
