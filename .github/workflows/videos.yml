@@ -1,7 +1,7 @@
-name: 새 영상 불러오기
+name: 새 콘텐츠 불러오기
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,8 +14,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: python scripts/fetch_videos.py
+      - run: python scripts/fetch_blogs.py
+        continue-on-error: true
       - run: |
           git config user.name "site-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add videos.json
-          git diff --cached --quiet || (git commit -m "새 영상 불러오기" && git push)
+          if [ -f blogs.json ]; then git add blogs.json; fi
+          git diff --cached --quiet || (git commit -m "새 콘텐츠 불러오기" && git push)

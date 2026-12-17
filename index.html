@@ -47,6 +47,10 @@ a.card:hover{border-color:var(--ink)}
 .nav button{min-width:36px;min-height:36px;border:1px solid var(--line);background:none;border-radius:8px;cursor:pointer}
 .ep{position:absolute;left:10px;top:8px;font-size:12px;color:var(--mute)}
 select{font:inherit;font-size:14px;min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 6px}
+.story{margin-top:8px;font-size:14px}.story summary{min-height:32px;color:var(--mute)}.story div{white-space:pre-line;color:var(--ink);padding:4px 0 2px;line-height:1.7}
+#rd{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:8}#rd[hidden]{display:none}
+#rd article{max-width:680px;margin:0 auto;padding:20px 20px 100px}#rd h3{font-size:26px;line-height:1.3;margin:18px 0 6px}#rd .body{white-space:pre-line;line-height:1.85;font-size:17px;margin-top:20px}
+.date{color:var(--mute);font-size:13px}
 .psec{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px}
 footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
 .lnk{background:none;border:0;padding:8px 0;color:var(--mute);cursor:pointer;min-height:44px}
@@ -93,7 +97,9 @@ const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){retu
 const dflt={video:'영상',insta:'게시물',blog:'글',made:'만든 것'};
 const out={video:'YouTube에서 보기',insta:'Instagram에서 보기',blog:'전체 글 읽기',made:'열어 보기'};
 
-function card(s,it,n){
+function card(s,it,n){const st=storyOf(it);return st?`<div>${cardBase(s,it,n)}${st}</div>`:cardBase(s,it,n)}
+function storyOf(it){const t=(cfg.stories||{})[it.url];return t?`<details class="story"><summary>뒷이야기</summary><div>${esc(t)}</div></details>`:''}
+function cardBase(s,it,n){
   const u=safe(it.url),t=esc(it.title||dflt[s.kind]),d=it.desc?`<p>${esc(it.desc)}</p>`:'';
   if(s.kind==='video'){
     const id=ytId(u);
@@ -109,7 +115,15 @@ function card(s,it,n){
     if(EMBED&&id)return `<div class="card ig media"><iframe src="https://www.instagram.com/${id}/embed" loading="lazy" title="${t}"></iframe></div>`;
     return `<a class="card" href="${esc(u)}" target="_blank" rel="noopener"><b>${t}</b>${d}<small>${out.insta} ↗</small></a>`;
   }
+  if(s.kind==='blog'&&(it.text||it.desc))return `<button class="card" data-read="${esc(it.url)}" style="text-align:start;width:100%;cursor:pointer"><b>${t}</b>${it.date?`<span class="date">${esc(it.date)}</span>`:''}${d||(it.text?`<p>${esc(it.text.slice(0,160))}</p>`:'')}<small>읽기</small></button>`;
   return `<a class="card" href="${esc(u)}" target="_blank" rel="noopener"><b>${t}</b>${d}<small>${out[s.kind]||host(u)} ↗</small></a>`;
+}
+function reader(url){
+  const it=cfg.sections.flatMap(s=>s.items).find(i=>i.url===url);if(!it)return;
+  let rd=document.getElementById('rd');if(!rd){rd=document.createElement('div');rd.id='rd';document.body.append(rd)}
+  rd.hidden=false;document.body.style.overflow='hidden';
+  rd.innerHTML=`<article><div class="etop"><button class="btn ghost" data-close="1">← 돌아가기</button>${safe(it.url)?`<a href="${esc(it.url)}" target="_blank" rel="noopener" class="date">원문 ↗</a>`:''}</div><h3>${esc(it.title||'글')}</h3>${it.date?`<div class="date">${esc(it.date)}</div>`:''}<div class="body">${esc(it.text||it.desc||'')}</div>${it.text?'':`<p class="hint">글 앞부분만 가져왔어요. 전체는 원문에서 볼 수 있어요.</p>`}${storyOf(it)}</article>`;
+  rd.scrollTop=0;
 }
 
 function view(){
@@ -151,7 +165,7 @@ function editor(){
       ${s.kind==='video'?projEd(s,si):''}
       ${s.kind==='video'?'':s.items.map((it,ii)=>`<div class="it row${it.hide?' off':''}"><div class="t">${esc(it.title||dflt[s.kind])}<span>${esc(it.url)}</span></div>
         <label class="row" style="gap:6px;font-size:13px"><input type="checkbox" data-ih="${si}.${ii}" ${it.hide?'':'checked'}> 보이기</label>
-        <button class="sm" data-im="${si}.${ii}" data-d="-1" aria-label="위로">↑</button><button class="sm" data-im="${si}.${ii}" data-d="1" aria-label="아래로">↓</button><button class="sm" data-idel="${si}.${ii}">삭제</button></div>`).join('')}
+        <button class="sm" data-im="${si}.${ii}" data-d="-1" aria-label="위로">↑</button><button class="sm" data-im="${si}.${ii}" data-d="1" aria-label="아래로">↓</button><button class="sm" data-idel="${si}.${ii}">삭제</button></div>${storyEd(it)}`).join('')}
       ${s.kind==='video'?'':`<p class="sub">${s.kind==='made'?'만든 것 추가':'콘텐츠 추가'}</p>
       <input type="url" id="nu-${si}" placeholder="${s.kind==='video'?'유튜브 영상 링크':s.kind==='insta'?'인스타 게시물·릴스 링크':s.kind==='blog'?'블로그 글 링크':'웹사이트·앱 링크'}">
       <input type="text" id="nt-${si}" placeholder="제목${s.kind==='made'?'':' (비워도 돼요)'}">
@@ -164,13 +178,14 @@ function editor(){
   <p class="hint">저장하면 이 링크를 여는 모든 사람에게 바로 바뀐 모습이 보여요.</p></div>`;
 }
 
+function storyEd(it){const t=(draft.stories||{})[it.url]||'';return `<details class="story"${t?' open':''}><summary>뒷이야기 ${t?'고치기':'쓰기'}</summary><textarea data-story="${esc(it.url)}" placeholder="어떤 생각으로 만들었는지, 뒷배경, 느낀 점">${esc(t)}</textarea></details>`}
 function projEd(s,si){
   const P=s.projects||[];
   const opts=cur=>`<option value="-1"${cur<0?' selected':''}>묶지 않음</option>`+P.map((p,k)=>`<option value="${k}"${k===cur?' selected':''}>${esc(p.title)}</option>`).join('');
   const vids=(list,pi)=>list.map((it,ii)=>`<div class="it row${it.hide?' off':''}"><div class="t">${pi>=0?(ii+1)+'화 · ':''}${esc(it.title||'영상')}<span>${esc(it.url)}</span></div>
     <label class="row" style="gap:6px;font-size:13px"><input type="checkbox" data-vh="${si}.${pi}.${ii}" ${it.hide?'':'checked'}> 보이기</label>
     <select data-vmv="${si}.${pi}.${ii}" aria-label="프로젝트 옮기기">${opts(pi)}</select>
-    <button class="sm" data-vm="${si}.${pi}.${ii}" data-d="-1" aria-label="위로">↑</button><button class="sm" data-vm="${si}.${pi}.${ii}" data-d="1" aria-label="아래로">↓</button><button class="sm" data-vdel="${si}.${pi}.${ii}">삭제</button></div>`).join('');
+    <button class="sm" data-vm="${si}.${pi}.${ii}" data-d="-1" aria-label="위로">↑</button><button class="sm" data-vm="${si}.${pi}.${ii}" data-d="1" aria-label="아래로">↓</button><button class="sm" data-vdel="${si}.${pi}.${ii}">삭제</button></div>${storyEd(it)}`).join('');
   const add=pi=>`<div class="row" style="margin-top:8px"><input type="url" class="grow" id="vu-${si}-${pi}" placeholder="유튜브 영상 링크"><input type="text" class="grow" id="vt-${si}-${pi}" placeholder="제목 (비워도 돼요)"><button class="sm" data-vadd="${si}.${pi}">영상 추가</button></div>`;
   return P.map((p,pi)=>`<div class="psec${p.show===false?' off':''}">
     <div class="row"><input type="text" class="grow" data-pt="${si}.${pi}" value="${esc(p.title)}" aria-label="프로젝트 이름">
@@ -189,6 +204,7 @@ function grab(){
   if(g('e-intro'))draft.intro=g('e-intro').value.trim();
   document.querySelectorAll('[data-pt]').forEach(e=>{const[s,p]=pair(e.dataset.pt),P=draft.sections[s].projects[p];if(P)P.title=e.value.trim()||P.title});
   document.querySelectorAll('[data-pdsc]').forEach(e=>{const[s,p]=pair(e.dataset.pdsc),P=draft.sections[s].projects[p];if(P)P.desc=e.value.trim()});
+  document.querySelectorAll('[data-story]').forEach(e=>{draft.stories=draft.stories||{};const v=e.value.trim();if(v)draft.stories[e.dataset.story]=v;else delete draft.stories[e.dataset.story]});
   document.querySelectorAll('[data-st]').forEach(e=>draft.sections[+e.dataset.st].title=e.value.trim()||draft.sections[+e.dataset.st].title);
 }
 const swap=(a,i,d)=>{const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]]};
@@ -227,6 +243,8 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.id==='openEd'){draft=JSON.parse(JSON.stringify(cfg));note='';editor();return}
   if(b.dataset.play){playing[b.dataset.play]=1;view();return}
+  if(b.dataset.read){reader(b.dataset.read);return}
+  if(b.dataset.close){const rd=document.getElementById('rd');rd.hidden=true;document.body.style.overflow='';return}
   if(b.dataset.rail){const r=document.getElementById(b.dataset.rail);if(r)r.scrollBy({left:+b.dataset.d*r.clientWidth*.8,behavior:'smooth'});return}
   if(!draft)return;
   grab();
@@ -272,10 +290,16 @@ function mergeFeed(list){
   const seen=new Set([...s.items,...(s.projects||[]).flatMap(p=>p.items)].map(i=>ytId(i.url)));
   list.forEach(v=>{if(v&&/^[\w-]{11}$/.test(v.id)&&!seen.has(v.id)){seen.add(v.id);s.items.push({url:'https://www.youtube.com/watch?v='+v.id,title:String(v.title||''),feed:1})}});
 }
+function mergeBlogs(list){
+  const s=cfg.sections.find(x=>x.kind==='blog');if(!s||!Array.isArray(list))return;
+  const seen=new Set(s.items.map(i=>i.url));
+  list.forEach(b=>{if(b&&/^https:\/\/(m\.)?blog\.naver\.com\//.test(b.url)&&!seen.has(b.url)){seen.add(b.url);s.items.push({url:b.url,title:String(b.title||''),desc:String(b.desc||''),text:String(b.text||''),date:String(b.date||''),feed:1})}});
+}
 async function loadHosted(){
   try{const r=await fetch('config.json',{cache:'no-store'});if(r.ok)cfg=await r.json()}catch(e){}
+  if(location.hash==='#edit'){try{const l=localStorage.getItem('hub-cfg');if(l)cfg=stripFeed(JSON.parse(l))}catch(e){}}
   try{const r=await fetch('videos.json',{cache:'no-store'});if(r.ok)mergeFeed((await r.json()).videos)}catch(e){}
-  if(location.hash==='#edit'){try{const l=localStorage.getItem('hub-cfg');if(l)cfg=JSON.parse(l)}catch(e){}}
+  try{const r=await fetch('blogs.json',{cache:'no-store'});if(r.ok)mergeBlogs((await r.json()).posts)}catch(e){}
   view();
 }
 function start(data){
