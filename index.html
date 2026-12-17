@@ -88,7 +88,7 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;f
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div id="app"><main><header><h1>필로리</h1></header></main></div>
-<script id="cfg" type="application/json">{"v":1,"name":"이희승","intro":"배우고, 생각하고, 만드는 사람","sections":[{"id":"video","kind":"video","title":"영상","show":true,"accounts":[{"label":"YouTube @pianiko","url":"https://www.youtube.com/@pianiko"},{"label":"YouTube @philoleee","url":"https://www.youtube.com/@philoleee"},{"label":"YouTube @노베에서인서울","url":"https://www.youtube.com/@노베에서인서울"}],"projects":[],"items":[]},{"id":"insta","kind":"insta","title":"인스타그램","show":true,"accounts":[{"label":"Instagram @philoleeee","url":"https://www.instagram.com/philoleeee/"},{"label":"Instagram @pianiko47","url":"https://www.instagram.com/pianiko47/"}],"items":[]},{"id":"blog","kind":"blog","title":"글","show":true,"accounts":[{"label":"블로그 philoleee","url":"https://blog.naver.com/philoleee"},{"label":"블로그 nobase_inseoul","url":"https://blog.naver.com/nobase_inseoul"}],"items":[]},{"id":"made","kind":"made","title":"만든 것","show":true,"accounts":[],"items":[]}]}</script>
+<script id="cfg" type="application/json">{"v":1,"name":"필로리","intro":"Philosopher Lee","sections":[{"id":"video","kind":"video","title":"영상","show":true,"accounts":[{"label":"YouTube @pianiko","url":"https://www.youtube.com/@pianiko"},{"label":"YouTube @philoleee","url":"https://www.youtube.com/@philoleee"},{"label":"YouTube @노베에서인서울","url":"https://www.youtube.com/@노베에서인서울"}],"projects":[],"items":[]},{"id":"insta","kind":"insta","title":"인스타그램","show":true,"accounts":[{"label":"Instagram @philoleeee","url":"https://www.instagram.com/philoleeee/","avatar":"avatars/yt1.jpg"}],"items":[]},{"id":"blog","kind":"blog","title":"글","show":true,"accounts":[{"label":"블로그 philoleee","url":"https://blog.naver.com/philoleee"},{"label":"블로그 nobase_inseoul","url":"https://blog.naver.com/nobase_inseoul"}],"items":[]},{"id":"made","kind":"made","title":"만든 것","show":true,"accounts":[],"items":[]}]}</script>
 <script id="appjs">
 {
 const EMBED=!/claude|anthropic/.test(location.hostname),HOSTED=EMBED&&!window.claude;
@@ -140,7 +140,7 @@ const ICON={
 let PROF={};
 const plat=u=>/youtube\.com|youtu\.be/.test(u)?'video':/instagram\.com/.test(u)?'insta':/blog\.naver\.com/.test(u)?'blog':'';
 function acctChip(a){
-  const p=PROF[a.url]||{},nm=p.name||a.label.replace(/^(YouTube|Instagram|블로그)\s*/,''),im=safe(p.img);
+  const p=PROF[a.url]||{},nm=p.name||a.label.replace(/^(YouTube|Instagram|블로그)\s*/,''),im=(/^avatars\/[\w.-]+$/.test(a.avatar||'')?a.avatar:safe(a.avatar))||safe(p.img);
   return `<a href="${esc(a.url)}" target="_blank" rel="noopener">${im?`<img src="${esc(im)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<i>${esc((nm.replace(/^@/,'')[0]||'?').toUpperCase())}</i>`}<span>${esc(nm)}</span></a>`;
 }
 function view(){
