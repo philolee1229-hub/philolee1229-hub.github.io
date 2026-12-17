@@ -18,6 +18,8 @@ jobs:
         continue-on-error: true
       - run: python scripts/fetch_profiles.py
         continue-on-error: true
+      - run: python scripts/fetch_thumbs.py
+        continue-on-error: true
       - run: |
           git config user.name "site-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -25,4 +27,5 @@ jobs:
           if [ -f blogs.json ]; then git add blogs.json; fi
           if [ -f profiles.json ]; then git add profiles.json; fi
           if [ -d avatars ]; then git add avatars; fi
+          if [ -d thumbs ]; then git add -A thumbs; fi
           git diff --cached --quiet || (git commit -m "새 콘텐츠 불러오기" && git push)
