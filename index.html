@@ -91,7 +91,7 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;f
 <script id="cfg" type="application/json">{"v":1,"name":"필로리","intro":"Philosopher Lee","sections":[{"id":"video","kind":"video","title":"영상","show":true,"accounts":[{"label":"YouTube @pianiko","url":"https://www.youtube.com/@pianiko"},{"label":"YouTube @philoleee","url":"https://www.youtube.com/@philoleee"},{"label":"YouTube @노베에서인서울","url":"https://www.youtube.com/@노베에서인서울"}],"projects":[],"items":[]},{"id":"insta","kind":"insta","title":"인스타그램","show":true,"accounts":[{"label":"Instagram @philoleeee","url":"https://www.instagram.com/philoleeee/","avatar":"avatars/yt0.jpg"}],"items":[]},{"id":"blog","kind":"blog","title":"글","show":true,"accounts":[{"label":"블로그 philoleee","url":"https://blog.naver.com/philoleee"},{"label":"블로그 nobase_inseoul","url":"https://blog.naver.com/nobase_inseoul"}],"items":[]},{"id":"made","kind":"made","title":"만든 것","show":true,"accounts":[],"items":[]}]}</script>
 <script id="appjs">
 {
-const EMBED=!/claude|anthropic/.test(location.hostname),HOSTED=EMBED&&!window.claude;
+const SNAP=!!window.__SNAP,EMBED=!SNAP&&!/claude|anthropic/.test(location.hostname),HOSTED=(EMBED&&!window.claude)||SNAP;
 const app=document.getElementById('app');
 let cfg=JSON.parse(document.getElementById('cfg').textContent);
 let draft=null,open={},playing={},note='';
@@ -109,6 +109,10 @@ function cardBase(s,it,n){
   const u=safe(it.url),t=esc(it.title||dflt[s.kind]),d=it.desc?`<p>${esc(it.desc)}</p>`:'';
   if(s.kind==='video'){
     const id=ytId(u);
+    if(SNAP&&id){
+      const sh=it.short||/\/shorts\//.test(u);
+      return `<a class="card media${sh?' short':''}" href="${esc(u)}" target="_blank" rel="noopener"><div class="box"><img src="thumbs/${id}.jpg" alt="" loading="lazy" onerror="this.remove()">${n?`<span class="ep">${n}화</span>`:''}</div><div class="tx"><b>${t}</b>${d}</div></a>`;
+    }
     if(EMBED&&id){
       const k=s.id+'|'+it.url;
       const sh=it.short||/\/shorts\//.test(u);
@@ -140,7 +144,7 @@ const ICON={
 let PROF={};
 const plat=u=>/youtube\.com|youtu\.be/.test(u)?'video':/instagram\.com/.test(u)?'insta':/blog\.naver\.com/.test(u)?'blog':'';
 function acctChip(a){
-  const p=PROF[a.url]||{},nm=p.name||a.label.replace(/^(YouTube|Instagram|블로그)\s*/,''),im=(/^avatars\/[\w.-]+$/.test(a.avatar||'')?a.avatar:safe(a.avatar))||safe(p.img);
+  const p=PROF[a.url]||{},nm=p.name||a.label.replace(/^(YouTube|Instagram|블로그)\s*/,''),im=(/^avatars\/[\w.-]+$/.test(a.avatar||'')?a.avatar:safe(a.avatar))||(SNAP&&/^avatars\/[\w.-]+$/.test(p.local||'')?p.local:safe(p.img));
   return `<a href="${esc(a.url)}" target="_blank" rel="noopener">${im?`<img src="${esc(im)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<i>${esc((nm.replace(/^@/,'')[0]||'?').toUpperCase())}</i>`}<span>${esc(nm)}</span></a>`;
 }
 function view(){
@@ -163,7 +167,7 @@ function view(){
     else return '';
     return `<section><h2>${esc(s.title)}</h2>${body}</section>`;
   }).join('');
-  app.innerHTML=`<main><header><h1>${esc(c.name)}</h1>${c.intro?`<p class="intro">${esc(c.intro)}</p>`:''}${accts.length?`<nav class="accts">${['video','insta','blog'].map(k=>{const L=accts.filter(a=>plat(a.url)===k);return L.length?`<div class="pf">${ICON[k]}<div class="pfa">${L.map(acctChip).join('')}</div></div>`:''}).join('')}</nav>`:''}</header>${secs}<footer><span>${esc(c.name)}</span>${(HOSTED&&location.hash!=='#edit')||c.locked?'':'<button class="lnk" id="openEd">편집</button>'}</footer></main><div id="ed" hidden></div>`;
+  app.innerHTML=`<main><header><h1>${esc(c.name)}</h1>${c.intro?`<p class="intro">${esc(c.intro)}</p>`:''}${accts.length?`<nav class="accts">${['video','insta','blog'].map(k=>{const L=accts.filter(a=>plat(a.url)===k);return L.length?`<div class="pf">${ICON[k]}<div class="pfa">${L.map(acctChip).join('')}</div></div>`:''}).join('')}</nav>`:''}</header>${secs}<footer><span>${esc(c.name)}</span>${SNAP?'<a class="lnk" href="https://philolee1229-hub.github.io/" target="_blank" rel="noopener">사이트에서 열기 ↗</a>':(HOSTED&&location.hash!=='#edit')||c.locked?'':'<button class="lnk" id="openEd">편집</button>'}</footer></main><div id="ed" hidden></div>`;
   if(draft)editor();
 }
 
@@ -351,7 +355,7 @@ function mergeBlogs(list){
 }
 async function loadHosted(){
   try{const r=await fetch('config.json',{cache:'no-store'});if(r.ok)cfg=await r.json()}catch(e){}
-  if(location.hash==='#edit'&&!cfg.locked){try{const l=localStorage.getItem('hub-cfg'),at=+localStorage.getItem('hub-cfg-at')||0;if(l&&(!at||Date.now()-at<6e5))cfg=stripFeed(JSON.parse(l))}catch(e){}}
+  if(!SNAP&&location.hash==='#edit'&&!cfg.locked){try{const l=localStorage.getItem('hub-cfg'),at=+localStorage.getItem('hub-cfg-at')||0;if(l&&(!at||Date.now()-at<6e5))cfg=stripFeed(JSON.parse(l))}catch(e){}}
   try{const r=await fetch('videos.json',{cache:'no-store'});if(r.ok)mergeFeed((await r.json()).videos)}catch(e){}
   try{const r=await fetch('blogs.json',{cache:'no-store'});if(r.ok)mergeBlogs((await r.json()).posts)}catch(e){}
   try{const r=await fetch('profiles.json',{cache:'no-store'});if(r.ok)PROF=await r.json()}catch(e){}
@@ -363,7 +367,7 @@ function start(data){
   if(data&&data.draft){draft=data.draft;open=data.open||{}}
   view();
 }
-if(HOSTED)addEventListener('hashchange',()=>{if(location.hash==='#edit'&&!cfg.locked){view();draft=JSON.parse(JSON.stringify(cfg));note='';editor()}else view()});
+if(HOSTED&&!SNAP)addEventListener('hashchange',()=>{if(location.hash==='#edit'&&!cfg.locked){view();draft=JSON.parse(JSON.stringify(cfg));note='';editor()}else view()});
 window.claude?.hot?.snapshot?.(()=>{grab();return{draft,open}});
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
