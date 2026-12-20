@@ -474,7 +474,7 @@ function mergeBlogs(list){
   list.forEach(b=>{if(b&&/^https:\/\/(m\.)?blog\.naver\.com\//.test(b.url)&&!seen.has(b.url)){seen.add(b.url);s.items.push({url:b.url,title:String(b.title||''),desc:String(b.desc||''),text:String(b.text||''),date:String(b.date||''),feed:1})}});
 }
 async function loadHosted(){
-  try{const r=await fetch('config.json',{cache:'no-store'});if(r.ok)cfg=await r.json()}catch(e){}
+  if(!SNAP){try{const r=await fetch('config.json',{cache:'no-store'});if(r.ok)cfg=await r.json()}catch(e){}}
   if(!SNAP&&location.hash==='#edit'&&!cfg.locked){try{const l=localStorage.getItem('hub-cfg'),at=+localStorage.getItem('hub-cfg-at')||0;if(l&&(!at||Date.now()-at<6e5))cfg=stripFeed(JSON.parse(l))}catch(e){}}
   try{const r=await fetch('videos.json',{cache:'no-store'});if(r.ok)mergeFeed((await r.json()).videos)}catch(e){}
   try{const r=await fetch('blogs.json',{cache:'no-store'});if(r.ok)mergeBlogs((await r.json()).posts)}catch(e){}
