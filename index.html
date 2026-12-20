@@ -606,8 +606,11 @@ let db=null;
 async function put(id,v){
  saved[id]=v;try{localStorage.setItem('hub-status',JSON.stringify(saved))}catch(e){}
  apply();
- if(!db){save.textContent='이 기기에만 저장됐어요.';return}
- try{await db.doc('status/'+id).set({s:v});save.textContent='저장됐어요.'}catch(e){save.textContent='저장하지 못했어요. 이 기기에는 남아 있어요.'}
+ if(db){try{await db.doc('status/'+id).set({s:v});save.textContent='저장됐어요.'}catch(e){save.textContent='저장하지 못했어요. 이 기기에는 남아 있어요.'}}else save.textContent='이 기기에만 저장됐어요.';
+ const x=all.find(y=>y.id===id),m=x&&findMade(x);
+ if(m&&(v==='gone')!==!!m.hide){if(v==='gone'){m.hide=true;m.vis='private'}else delete m.hide;
+  save.textContent='저장하는 중이에요. 달력에서도 '+(v==='gone'?'빠져요':'다시 나와요')+'…';location.hash='hub';
+  if(!(await commitCfg()))save.textContent='달력에서 빼지 못했어요. 잠시 뒤 다시 눌러 주세요.'}
 }
 q.addEventListener('input',apply);
 tools.addEventListener('click',e=>{const b=e.target.closest('.chip[data-f]');if(b){f=b.dataset.f;tools.querySelectorAll('.chip[data-f]').forEach(c=>c.setAttribute('aria-pressed',c===b));apply();return}
