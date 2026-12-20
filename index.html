@@ -100,7 +100,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);display
 #tabs button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;font-size:14px}
 #tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #tabs span{font-size:12px;color:var(--mute);margin-left:auto}
-#hubtab{min-height:60vh}#hubtab[hidden],#app[hidden]{display:none}#hubtab>a{display:block;padding:40px 20px;text-align:center}
+#hubtab{min-height:60vh;padding:0!important}#hubtab[hidden],#app[hidden]{display:none}
 /* editor */
 #ed{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:9}
 #ed[hidden]{display:none}
@@ -480,6 +480,161 @@ async function loadHosted(){
   view();
 }
 const HUB='';
+const HUBCSS=`
+:host{display:block;color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f1f1f1);--mute:light-dark(#666,#a3a3a3);--line:light-dark(#e7e7e7,#2c2c2c);--soft:light-dark(#f4f4f2,#1c1c1c)}
+*{box-sizing:border-box;min-width:0}
+:host{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:#141414;color:#fff}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:center}
+h1{font:900 clamp(34px,5vw,52px)/1.05 "Noto Sans KR",sans-serif;margin:0 0 14px}
+header p{margin:0;color:#cfcfcf;max-width:34em}
+.count{display:flex;gap:28px;margin-top:22px;flex-wrap:wrap}
+.count b{display:block;font-size:34px;line-height:1}
+.count span{font-size:13px;color:#bdbdbd}
+.wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.wall a{aspect-ratio:1;border-radius:6px;display:flex;align-items:flex-end;padding:6px;font-size:12px;line-height:1.2;color:#fff;text-decoration:none;font-weight:500;overflow:hidden;transition:transform .15s}
+.wall a:hover,.wall a:focus-visible{transform:scale(1.06);outline:2px solid #fff}
+.tools{position:sticky;top:57px;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.tools .in{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input{font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--ink);min-height:44px;flex:1 1 200px}
+.chip{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:2px solid #2f6bff;outline-offset:2px}
+section{border-top:1px solid var(--line)}
+h2{font:700 24px/1.2 "Noto Sans KR",sans-serif;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+h2 i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.sub{color:var(--mute);margin:0 0 18px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:12px;background:var(--soft);text-decoration:none;border:1px solid transparent;position:relative;min-height:140px}
+.card:hover{border-color:var(--c)}
+.card .t{font-weight:700;font-size:18px;line-height:1.3;padding-right:24px}
+.card .d{color:var(--mute);font-size:14px;flex:1}
+.card .m{display:flex;gap:8px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.card .m em{font-style:normal;color:var(--c);font-weight:700}
+.card::after{content:"↗";position:absolute;top:16px;right:16px;color:var(--c);font-weight:700}
+.card .sw{height:6px;width:40px;border-radius:3px;background:var(--c)}
+.cw{position:relative;display:flex;flex-direction:column}
+.cw .card{flex:1}
+.sels{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
+.st{font:inherit;font-size:13px;min-height:36px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.card{padding-bottom:62px}
+.cw[data-s=drop] .card{opacity:.55}
+.del{position:absolute;left:18px;bottom:12px;font:inherit;font-size:13px;min-height:36px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:#c62828;cursor:pointer}
+.del.ask{background:#c62828;color:#fff;border-color:#c62828}
+.stat{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+.stat .chip b{margin-left:6px}
+.note{font-size:13px;color:var(--mute);margin:6px 0 0;width:100%}
+details{margin-top:6px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.small{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.small a{padding:10px 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-size:14px}
+.empty{color:var(--mute);display:none}
+footer{background:#141414;color:#bdbdbd;font-size:14px}
+@media(max-width:760px){.tools{position:static}header .in{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.wall a{transition:none}}
+`;
+const HUBHTML=`
+<header class="band"><div class="in">
+  <div>
+    <h1>사이트 저장소</h1>
+    <p>지금 작업 중인 사이트만 먼저 보여요. 카드 아래 왼쪽 칸은 작업 상태, 오른쪽 칸은 필로리 홈페이지에 공개할지예요. 비공개는 나만, 일부 공개는 링크를 아는 사람만, 공개는 모두가 봐요.</p>
+    <div class="count" id="count"></div>
+  </div>
+  <nav class="wall" id="wall" aria-label="전체 사이트 바로가기"></nav>
+</div></header>
+
+<div class="tools"><div class="in" id="tools">
+  <div class="stat" id="stat" role="group" aria-label="상태로 보기"></div>
+  <input id="q" type="search" placeholder="사이트 이름 찾기" aria-label="사이트 이름 찾기">
+</div></div>
+
+<main id="list"></main>
+<p class="band note" id="save"></p>
+<p class="band empty" id="empty">찾는 이름의 사이트가 없어요.</p>
+
+<footer class="band"><div class="in">
+  ‘링크 공개’ 표시가 있는 사이트는 링크만 있으면 누구나 열 수 있고, 나머지는 내 계정에서만 열려요. 2026년 12월 20일 기준으로 정리했어요.
+</div></footer>
+
+`;
+async function hubMount(host){
+  const R=host.shadowRoot||host.attachShadow({mode:'open'});
+  R.innerHTML='<style>'+HUBCSS+'</style>'+HUBHTML;
+
+const A='https://claude.ai/artifact/';
+const {cats,def:DEF}=await (await fetch('hub.json')).json();
+const ST=[['work','작업 중'],['key','중요'],['keep','보관'],['drop','버릴 것']];
+const STALL=[...ST,['gone','뺌']];
+const VS=[['private','비공개'],['unlisted','일부 공개'],['public','공개']];
+const findMade=x=>{const ms=cfg.sections.find(s=>s.kind==='made');return ms&&ms.items.find(i=>idOf(i.url)===x.id)};
+const vOf=id=>{const x=all.find(y=>y.id===id),m=x&&findMade(x);return(m&&m.vis)||'private'};
+async function commitCfg(){let art=null;try{art=await window.claude?.use?.('artifact')}catch(e){}if(!art)return false;try{await art.publish(build(stripFeed(cfg)));return true}catch(e){return false}}
+const idOf=u=>u.includes('vercel')?'byeol':u.split('/').pop();
+const defS=id=>Object.keys(DEF).find(k=>DEF[k].includes(id))||'keep';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const all=cats.flatMap(k=>k.items.map(i=>({k,t:i[0],d:i[1],u:i[2],w:i[3],p:i[4],id:idOf(i[2])})));
+const saved={};
+try{Object.assign(saved,JSON.parse(localStorage.getItem('hub-status')||'{}'))}catch(e){}
+const st=x=>saved[x.id]||defS(x.id);
+const gone=x=>st(x)==='gone';
+const tools=R.getElementById('tools'),stat=R.getElementById('stat'),list=R.getElementById('list'),save=R.getElementById('save');
+tools.insertAdjacentHTML('beforeend',[['all','모든 주제'],...cats.map(k=>[k.id,k.name])].map(([id,n])=>`<button class="chip" data-f="${id}" aria-pressed="${id==='all'}">${esc(n)}</button>`).join(''));
+list.innerHTML=cats.map(k=>`<section class="band" data-c="${k.id}"><div class="in"><h2><i style="background:${k.c}"></i>${esc(k.name)}</h2><p class="sub">${esc(k.sub)}</p><div class="grid">${k.items.map(i=>{const id=idOf(i[2]);return `<div class="cw" data-id="${id}" data-n="${esc(i[0]+' '+i[1])}"><a class="card" style="--c:${k.c}" href="${esc(i[2])}" target="_blank" rel="noopener"><span class="sw"></span><span class="t">${esc(i[0])}</span><span class="d">${esc(i[1])}</span><span class="m">${i[4]?'<em>링크 공개</em>':''}<span>${esc(i[3])}</span></span></a><button class="del" data-del="${id}">목록에서 빼기</button><span class="sels"><select class="st" id="st-${id}" aria-label="${esc(i[0])} 상태">${ST.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select><select class="st vs" id="vs-${id}" aria-label="${esc(i[0])} 필로리 공개 범위">${VS.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select></span></div>`}).join('')}</div></div></section>`).join('');
+let f='all',sf='work';
+try{sf=localStorage.getItem('hub-view')||'work'}catch(e){}
+const q=R.getElementById('q'),empty=R.getElementById('empty');
+function apply(){
+ const s=q.value.trim().toLowerCase();let shown=0;
+ const cnt={};all.forEach(x=>cnt[st(x)]=(cnt[st(x)]||0)+1);const live=all.length-(cnt.gone||0);
+ stat.innerHTML=[...ST,['all','전체'],...(cnt.gone?[['gone','뺀 것']]:[])].map(([v,n])=>`<button class="chip" data-s="${v}" aria-pressed="${v===sf}">${n}<b>${v==='all'?live:(cnt[v]||0)}</b></button>`).join('');
+ list.querySelectorAll('.cw').forEach(c=>{const x=all.find(y=>y.id===c.dataset.id);const v=st(x);c.dataset.s=v;const db_=c.querySelector('.del');db_.textContent=v==='gone'?'되돌리기':'목록에서 빼기';db_.classList.remove('ask');const sel=c.querySelector('select.st:not(.vs)');if(sel.value!==v&&R.activeElement!==sel)sel.value=v;const vs=c.querySelector('select.vs');const w=vOf(c.dataset.id);if(vs.value!==w&&R.activeElement!==vs)vs.value=w});
+ const vis=[];
+ list.querySelectorAll('section').forEach(sec=>{
+  const okCat=f==='all'||sec.dataset.c===f;let n=0;
+  sec.querySelectorAll('.cw').forEach(c=>{const v=okCat&&(sf==='all'?c.dataset.s!=='gone':c.dataset.s===sf)&&(!s||c.dataset.n.toLowerCase().includes(s));c.style.display=v?'':'none';if(v){n++;vis.push(c.dataset.id)}});
+  sec.style.display=n?'':'none';shown+=n;
+ });
+ const vx=all.filter(x=>vis.includes(x.id));
+ R.getElementById('wall').innerHTML=vx.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener" style="background:${x.k.c}" title="${esc(x.t)}">${esc(x.t)}</a>`).join('');
+ R.getElementById('count').innerHTML=[[cnt.work||0,'작업 중'],[cnt.key||0,'중요'],[cnt.drop||0,'버릴 것']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+ empty.style.display=shown?'none':'block';
+}
+let db=null;
+async function put(id,v){
+ saved[id]=v;try{localStorage.setItem('hub-status',JSON.stringify(saved))}catch(e){}
+ apply();
+ if(!db){save.textContent='이 기기에만 저장됐어요.';return}
+ try{await db.doc('status/'+id).set({s:v});save.textContent='저장됐어요.'}catch(e){save.textContent='저장하지 못했어요. 이 기기에는 남아 있어요.'}
+}
+q.addEventListener('input',apply);
+tools.addEventListener('click',e=>{const b=e.target.closest('.chip[data-f]');if(b){f=b.dataset.f;tools.querySelectorAll('.chip[data-f]').forEach(c=>c.setAttribute('aria-pressed',c===b));apply();return}
+ const s=e.target.closest('.chip[data-s]');if(s){sf=s.dataset.s;try{localStorage.setItem('hub-view',sf)}catch(e){}apply()}});
+list.addEventListener('change',e=>{const sel=e.target.closest('select.st');if(!sel)return;const id=sel.closest('.cw').dataset.id;if(sel.classList.contains('vs'))putV(id,sel.value);else put(id,sel.value)});
+list.addEventListener('click',e=>{
+ R.querySelectorAll('.del.ask').forEach(b=>{if(b!==e.target)b.classList.remove('ask'),b.textContent='목록에서 빼기'});
+ const b=e.target.closest('.del');if(!b)return;const id=b.dataset.del,x=all.find(y=>y.id===id);
+ if(gone(x)){put(id,'work');return}
+ if(!b.classList.contains('ask')){b.classList.add('ask');b.textContent='한 번 더 누르면 빼요';return}
+ put(id,'gone');save.textContent='목록에서 뺐어요. 사이트 자체는 지워지지 않았고, 위의 "뺀 것"에서 되돌릴 수 있어요.';
+});
+async function putV(id,v){
+ const x=all.find(y=>y.id===id),ms=cfg.sections.find(s=>s.kind==='made');let m=findMade(x);
+ if(!m){const mt=String(x.w||'').match(/(\d+)월 (\d+)일/);m={url:x.u,title:x.t,desc:x.d,date:mt?'2026-'+pad(mt[1])+'-'+pad(mt[2]):today()};ms.items.unshift(m)}
+ m.vis=v;apply();save.textContent='저장하는 중이에요…';location.hash='hub';
+ if(!(await commitCfg()))save.textContent='저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.';
+}
+apply();
+(async()=>{
+ try{db=await window.claude?.use?.('db')}catch(e){db=null}
+ if(!db)return;
+ db.collection('status').onSnapshot(snap=>{snap.docs.forEach(d=>{const v=d.data()?.s;if(STALL.some(([k])=>k===v))saved[d.id]=v});apply()},()=>{});
+})();
+
+}
+
 function pubHub(){
   const ms=cfg.sections.find(s=>s.kind==='made'),L=(ms?ms.items:[]).filter(i=>!i.hide&&safe(i.url)&&i.vis==='public').sort((a,b)=>(dayOf(b.date)<dayOf(a.date))?-1:1);
   return `<main><h2>사이트 저장소</h2>${L.length?`<div class="grid">${L.map(i=>`<a class="card" href="${esc(i.url)}" target="_blank" rel="noopener"><b>${esc(i.title||'')}</b>${i.desc?`<p>${esc(i.desc)}</p>`:''}<small>${esc(dayOf(i.date))} ↗</small></a>`).join('')}</div>`:'<p class="hint">아직 공개한 사이트가 없어요.</p>'}</main>`;
@@ -490,12 +645,14 @@ function tabs(){
   nav.innerHTML='<button data-tab="home" aria-pressed="true">홈</button><button data-tab="hub" aria-pressed="false">사이트 저장소</button>'+(SNAP?'<span>내 화면에는 모든 사이트가 보여요</span>':'');
   document.body.insertBefore(nav,app);
   const hub=document.createElement('section');hub.id='hubtab';hub.hidden=true;hub.title='필로리의 사이트 저장소';
-  hub.innerHTML=SNAP?'<a href="'+HUB+'" target="_blank" rel="noopener">필로리의 사이트 저장소 열기 ↗</a>':'';
+  hub.innerHTML='';
   app.after(hub);let done=0;
   nav.addEventListener('click',async e=>{const b=e.target.closest('[data-tab]');if(!b)return;const h=b.dataset.tab==='hub';
     nav.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',x===b));app.hidden=h;hub.hidden=!h;
     if(h&&!done&&!SNAP){done=1;hub.innerHTML=pubHub()}
-    if(h&&!done){done=1;try{const em=await window.claude?.use?.('embed');await em?.render?.(hub,{server:'Artifacts',tool:'render_artifact',input:{slug:HUB}})}catch(err){}}});
+    if(h&&!done){done=1;try{await hubMount(hub)}catch(err){hub.textContent='저장소를 불러오지 못했어요.'}}
+    if(!h&&location.hash==='#hub')history.replaceState(null,'',location.pathname);});
+  if(SNAP&&location.hash==='#hub')nav.querySelector('[data-tab=hub]').click();
 }
 function start(data){
   tabs();
