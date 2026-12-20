@@ -74,7 +74,7 @@ select{font:inherit;font-size:14px;min-height:36px;border:1px solid var(--line);
 .cd .more{font-size:11px}
 .th{display:block;aspect-ratio:1;border-radius:5px;overflow:hidden;background:var(--soft);position:relative}
 .th img{width:100%;height:100%;object-fit:cover;display:block}
-.th i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;font-size:clamp(13px,40cqw,22px)}
+.th i{display:none}
 .th{container-type:inline-size}
 .th.v i{display:none}
 .dl{display:grid;gap:8px;margin-top:14px}
@@ -125,6 +125,45 @@ textarea{min-height:64px;resize:vertical}
 .msg{font-size:14px;color:var(--mute);white-space:pre-line}
 details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-size:14px;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 단순한 애플 스타일 */
+:root{--bg:light-dark(#fff,#000);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#98989d);--line:light-dark(#e5e5ea,#2c2c2e);--soft:light-dark(#f5f5f7,#1c1c1e);--acc:#0071e3}
+body{font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Pretendard","Noto Sans KR",system-ui,sans-serif;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+h1{font-size:34px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px}
+.intro{font-size:17px}
+header{border-bottom:0;padding-bottom:8px}
+h2{font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-.015em;margin:0 0 12px}
+section{padding-top:36px}
+.pf>svg{display:none}
+.accts{gap:8px;margin-top:20px}
+.pfa a{border:0;background:var(--soft);min-height:40px;padding:3px 14px 3px 3px;font-size:15px}
+.pfa a:hover{border:0;background:var(--line)}
+.card{border:0;background:var(--soft);border-radius:14px}
+a.card:hover{border:0;background:var(--line)}
+.card b{font-weight:600}
+.media .box{background:var(--soft)}
+.seg{background:var(--soft);border:0;padding:2px;gap:2px;border-radius:10px}
+.seg button{border-radius:8px;min-height:32px;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.cd{border:0;background:none;border-radius:10px;min-height:72px}
+.cd.t{border:0;color:var(--acc);font-weight:700}
+.cd.on{outline:0;background:var(--soft)}
+.ctop b{font-size:22px;letter-spacing:-.015em}
+.sm{border:0;background:var(--soft);color:var(--acc);font-size:18px}
+.dl a,.dl button{border:0;background:var(--soft)}
+.mo{border:0;background:var(--soft)}
+.bars i{background:var(--acc)}
+.th{background:var(--line);border-radius:7px}
+.th .lg{position:absolute;inset:20%;display:grid;place-items:center}
+.th.v .lg{inset:auto 3px 3px auto;width:34%;height:34%;filter:drop-shadow(0 0 2px rgba(0,0,0,.45))}
+.th .lg svg{width:100%;height:100%;display:block}
+#tabs{border:0;justify-content:center;padding:10px 16px}
+#tabs .tg{display:flex;background:var(--soft);padding:2px;gap:2px;border-radius:10px}
+#tabs button{border:0;border-radius:8px;min-height:32px;padding:0 18px;color:var(--ink);font-size:14px}
+#tabs button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14);border:0}
+footer{border:0}
+.lnk{color:var(--mute)}
+:focus-visible{outline:2px solid var(--acc)}
 </style></head><body>
 <div id="app"><main><header><h1>필로리</h1></header></main></div>
 <script id="cfg" type="application/json">{"v":1,"name":"필로리","intro":"Philosopher Lee","sections":[{"id":"cal","kind":"cal","title":"달력","show":true,"accounts":[],"items":[]},{"id":"video","kind":"video","title":"영상","show":true,"accounts":[{"label":"YouTube @pianiko","url":"https://www.youtube.com/@pianiko"},{"label":"YouTube @philoleee","url":"https://www.youtube.com/@philoleee"},{"label":"YouTube @노베에서인서울","url":"https://www.youtube.com/@노베에서인서울"}],"projects":[],"items":[]},{"id":"insta","kind":"insta","title":"인스타그램","show":true,"accounts":[{"label":"Instagram @philoleeee","url":"https://www.instagram.com/philoleeee/","avatar":"avatars/yt0.jpg"}],"items":[]},{"id":"blog","kind":"blog","title":"글","show":true,"accounts":[{"label":"블로그 philoleee","url":"https://blog.naver.com/philoleee"},{"label":"블로그 nobase_inseoul","url":"https://blog.naver.com/nobase_inseoul"}],"items":[]},{"id":"made","kind":"made","title":"만든 것","show":true,"accounts":[],"items":[]}]}</script>
@@ -215,12 +254,17 @@ function entries(){
   });
   return L.sort((a,b)=>a.day<b.day?1:-1);
 }
+const LOGO={
+ video:'<svg viewBox="0 0 34 34"><rect x="1" y="6" width="32" height="22" rx="7" fill="#FF0000"/><path d="M14 12v10l8.5-5z" fill="#fff"/></svg>',
+ insta:'<svg viewBox="0 0 34 34"><rect x="1" y="1" width="32" height="32" rx="9" fill="url(#igg)"/><rect x="8" y="8" width="18" height="18" rx="5.5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="17" cy="17" r="4.3" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="23" cy="11" r="1.5" fill="#fff"/></svg>',
+ blog:'<svg viewBox="0 0 34 34"><rect x="1" y="1" width="32" height="32" rx="9" fill="#03C75A"/><path d="M11 24V10h3.4l5.6 8.2V10H23v14h-3.3l-5.7-8.3V24z" fill="#fff"/></svg>',
+ claude:'<svg viewBox="0 0 34 34"><g stroke="#D97757" stroke-width="3.2" stroke-linecap="round"><path d="M17 3v7M17 24v7M3 17h7M24 17h7M7.1 7.1l4.9 4.9M22 22l4.9 4.9M26.9 7.1L22 12M12 22l-4.9 4.9"/></g></svg>',};
+const DEFS='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs></svg>';
 function th(e){
   const it=e.it,id=e.k==='video'?ytId(it.url):'';
   const img=id?(SNAP?`thumbs/${id}.jpg`:`https://i.ytimg.com/vi/${id}/mqdefault.jpg`):safe(it.img)||(/^img\/[\w.-]+$/.test(it.img||'')?it.img:'');
-  const ch=e.k==='blog'?'글':e.k==='insta'?'IG':([...e.t.replace(/^[\s\p{P}\p{S}]+/u,'')][0]||'?');
-  const PAL=['#2f5bd3','#6a3fc1','#d9480f','#0b7a75','#c2185b','#7a5c2e','#1f2937'];let hs=0;for(const x of e.t)hs=(hs*31+x.codePointAt(0))>>>0;
-  return `<span class="th${img?' v':''}" style="background:${e.k==='made'?PAL[hs%PAL.length]:KC[e.k]}" title="${esc(e.t)}">${img?`<img src="${esc(img)}" alt="" loading="lazy" onerror="this.remove();this.parentNode&&this.parentNode.classList.remove('v')">`:''}<i>${esc(ch)}</i></span>`;
+  const lg=e.k==='made'?LOGO.claude:LOGO[e.k];
+  return `<span class="th${img?' v':''}" title="${esc(e.t)}">${img?`<img src="${esc(img)}" alt="" loading="lazy" onerror="this.remove();this.parentNode&&this.parentNode.classList.remove('v')">`:''}<span class="lg">${lg}</span></span>`;
 }
 function link(e,inner,cls){
   if(e.k==='blog'&&(e.it.text||e.it.desc))return `<button${cls?` class="${cls}"`:''} data-read="${esc(e.it.url)}" aria-label="${esc(e.t)}">${inner}</button>`;
@@ -230,7 +274,6 @@ const today=()=>{const t=new Date();return t.getFullYear()+'-'+pad(t.getMonth()+
 let CAL={mode:'day',y:new Date().getFullYear(),m:new Date().getMonth()+1,sel:today()};
 function calView(s){
   const E=entries(),c=CAL;
-  const kinds=Object.keys(KN).filter(k=>E.some(e=>e.k===k)).map(k=>`<span><span class="th" style="display:inline-block;width:10px;height:10px;vertical-align:middle;background:${KC[k]}"></span> ${KN[k]} ${E.filter(e=>e.k===k).length}</span>`).join('');
   const seg=`<div class="seg" role="group" aria-label="보기">${[['day','일'],['month','월'],['year','연']].map(([v,n])=>`<button data-cm="${v}" aria-pressed="${c.mode===v}">${n}</button>`).join('')}</div>`;
   const nav=(lbl)=>`<div class="row" style="gap:6px"><button class="sm" data-cn="-1" aria-label="이전">‹</button><b>${lbl}</b><button class="sm" data-cn="1" aria-label="다음">›</button></div>`;
   let body='',top='';
@@ -246,15 +289,15 @@ function calView(s){
   }else if(c.mode==='month'){
     top=nav(`${c.y}년`);
     const Y=E.filter(e=>e.day.startsWith(c.y+'-'));
-    body=`<p class="date" style="margin:0 0 10px">${c.y}년에 ${Y.length}개를 만들었어요.</p><div class="ml">${Array.from({length:12},(_,i)=>12-i).map(m=>{const L=Y.filter(e=>+e.day.slice(5,7)===m);if(!L.length)return'';
-      return `<div class="mo"><div class="mh"><button data-go="${c.y}-${m}">${m}월</button><span>${Object.keys(KN).map(k=>{const n=L.filter(e=>e.k===k).length;return n?KN[k]+' '+n:''}).filter(Boolean).join(' · ')}</span></div><div class="mt">${L.map(e=>link(e,th(e))).join('')}</div></div>`}).join('')||'<p class="hint">이 해에는 올린 것이 없어요.</p>'}</div>`;
+    body=`<div class="ml">${Array.from({length:12},(_,i)=>12-i).map(m=>{const L=Y.filter(e=>+e.day.slice(5,7)===m);if(!L.length)return'';
+      return `<div class="mo"><div class="mh"><button data-go="${c.y}-${m}">${m}월</button><span>${L.length}</span></div><div class="mt">${L.map(e=>link(e,th(e))).join('')}</div></div>`}).join('')||'<p class="hint">이 해에는 올린 것이 없어요.</p>'}</div>`;
   }else{
     const ys=[...new Set(E.map(e=>+e.day.slice(0,4)))].sort((a,b)=>b-a),mx=Math.max(1,...ys.map(y=>E.filter(e=>e.day.startsWith(y+'-')).length));
     top='<b>최근 몇 년</b>';
     body=`<div class="bars">${ys.map(y=>{const n=E.filter(e=>e.day.startsWith(y+'-')).length;return `<div><span>${y}</span><i style="width:${n/mx*100}%"></i><span>${n}</span></div>`}).join('')}</div><div class="ml">${ys.map(y=>{const L=E.filter(e=>e.day.startsWith(y+'-'));
-      return `<div class="mo"><div class="mh"><button data-gy="${y}">${y}년</button><span>${Object.keys(KN).map(k=>{const n=L.filter(e=>e.k===k).length;return n?KN[k]+' '+n:''}).filter(Boolean).join(' · ')}</span></div><div class="mt">${L.map(e=>link(e,th(e))).join('')}</div></div>`}).join('')||'<p class="hint">날짜가 있는 콘텐츠가 아직 없어요.</p>'}</div>`;
+      return `<div class="mo"><div class="mh"><button data-gy="${y}">${y}년</button><span>${L.length}</span></div><div class="mt">${L.map(e=>link(e,th(e))).join('')}</div></div>`}).join('')||'<p class="hint">날짜가 있는 콘텐츠가 아직 없어요.</p>'}</div>`;
   }
-  return `<section id="cal"><h2>${esc(s.title)}</h2><div class="cal"><div class="ctop">${top}${seg}</div><p class="kinds">${kinds}</p>${body}</div></section>`;
+  return `<section id="cal"><h2>${esc(s.title)}</h2><div class="cal"><div class="ctop">${top}${seg}</div>${body}</div></section>`;
 }
 function view(){
   const c=cfg;
@@ -277,7 +320,7 @@ function view(){
     else return '';
     return `<section><h2>${esc(s.title)}</h2>${body}</section>`;
   }).join('');
-  app.innerHTML=`<main><header><h1>${esc(c.name)}</h1>${c.intro?`<p class="intro">${esc(c.intro)}</p>`:''}${accts.length?`<nav class="accts">${['video','insta','blog'].map(k=>{const L=accts.filter(a=>plat(a.url)===k);return L.length?`<div class="pf">${ICON[k]}<div class="pfa">${L.map(acctChip).join('')}</div></div>`:''}).join('')}</nav>`:''}</header>${secs}<footer><span>${esc(c.name)}</span>${SNAP?'<a class="lnk" href="https://philolee1229-hub.github.io/" target="_blank" rel="noopener">사이트에서 열기 ↗</a>':(HOSTED&&location.hash!=='#edit')||c.locked?'':'<button class="lnk" id="openEd">편집</button>'}</footer></main><div id="ed" hidden></div>`;
+  app.innerHTML=DEFS+`<main><header><h1>${esc(c.name)}</h1>${c.intro?`<p class="intro">${esc(c.intro)}</p>`:''}${accts.length?`<nav class="accts">${['video','insta','blog'].map(k=>{const L=accts.filter(a=>plat(a.url)===k);return L.length?`<div class="pf"><div class="pfa">${L.map(acctChip).join('')}</div></div>`:''}).join('')}</nav>`:''}</header>${secs}<footer><span>${esc(c.name)}</span>${SNAP?'<a class="lnk" href="https://philolee1229-hub.github.io/" target="_blank" rel="noopener">사이트에서 열기 ↗</a>':(HOSTED&&location.hash!=='#edit')||c.locked?'':'<button class="lnk" id="openEd">편집</button>'}</footer></main><div id="ed" hidden></div>`;
   if(draft)editor();
 }
 
@@ -483,85 +526,32 @@ async function loadHosted(){
 }
 const HUB='';
 const HUBCSS=`
-:host{display:block;color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f1f1f1);--mute:light-dark(#666,#a3a3a3);--line:light-dark(#e7e7e7,#2c2c2c);--soft:light-dark(#f4f4f2,#1c1c1c)}
+:host{display:block;font:inherit}
 *{box-sizing:border-box;min-width:0}
-:host{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
-.in{max-width:1240px;margin:0 auto}
-header{background:#141414;color:#fff}
-header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:center}
-h1{font:900 clamp(34px,5vw,52px)/1.05 "Noto Sans KR",sans-serif;margin:0 0 14px}
-header p{margin:0;color:#cfcfcf;max-width:34em}
-.count{display:flex;gap:28px;margin-top:22px;flex-wrap:wrap}
-.count b{display:block;font-size:34px;line-height:1}
-.count span{font-size:13px;color:#bdbdbd}
-.wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.wall a{aspect-ratio:1;border-radius:6px;display:flex;align-items:flex-end;padding:6px;font-size:12px;line-height:1.2;color:#fff;text-decoration:none;font-weight:500;overflow:hidden;transition:transform .15s}
-.wall a:hover,.wall a:focus-visible{transform:scale(1.06);outline:2px solid #fff}
-.tools{position:sticky;top:57px;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
-.tools .in{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-input{font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--ink);min-height:44px;flex:1 1 200px}
-.chip{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-:focus-visible{outline:2px solid #2f6bff;outline-offset:2px}
-section{border-top:1px solid var(--line)}
-h2{font:700 24px/1.2 "Noto Sans KR",sans-serif;margin:0 0 4px;display:flex;align-items:center;gap:10px}
-h2 i{width:14px;height:14px;border-radius:4px;display:inline-block}
-.sub{color:var(--mute);margin:0 0 18px;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.card{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:12px;background:var(--soft);text-decoration:none;border:1px solid transparent;position:relative;min-height:140px}
-.card:hover{border-color:var(--c)}
-.card .t{font-weight:700;font-size:18px;line-height:1.3;padding-right:24px}
-.card .d{color:var(--mute);font-size:14px;flex:1}
-.card .m{display:flex;gap:8px;font-size:13px;color:var(--mute);flex-wrap:wrap}
-.card .m em{font-style:normal;color:var(--c);font-weight:700}
-.card::after{content:"↗";position:absolute;top:16px;right:16px;color:var(--c);font-weight:700}
-.card .sw{height:6px;width:40px;border-radius:3px;background:var(--c)}
-.cw{position:relative;display:flex;flex-direction:column}
-.cw .card{flex:1}
-.sels{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
-.st{font:inherit;font-size:13px;min-height:36px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.card{padding-bottom:62px}
-.cw[data-s=drop] .card{opacity:.55}
-.del{position:absolute;left:18px;bottom:12px;font:inherit;font-size:13px;min-height:36px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:#c62828;cursor:pointer}
-.del.ask{background:#c62828;color:#fff;border-color:#c62828}
-.stat{display:flex;gap:8px;flex-wrap:wrap;width:100%}
-.stat .chip b{margin-left:6px}
-.note{font-size:13px;color:var(--mute);margin:6px 0 0;width:100%}
-details{margin-top:6px}
-summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
-.small{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.small a{padding:10px 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-size:14px}
-.empty{color:var(--mute);display:none}
-footer{background:#141414;color:#bdbdbd;font-size:14px}
-@media(max-width:760px){.tools{position:static}header .in{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){.wall a{transition:none}}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;max-width:760px;margin:0 auto;padding:8px 20px}
+.stat{display:flex;gap:2px;flex-wrap:wrap;background:var(--soft);padding:2px;border-radius:10px}
+.chip{border:0;background:none;border-radius:8px;min-height:32px;padding:0 12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.chip b{font-weight:400;color:var(--mute);margin-left:4px}
+input{flex:1 1 140px;min-height:36px;border:0;border-radius:10px;background:var(--soft);padding:0 12px;font:inherit;font-size:16px;color:var(--ink)}
+main{max-width:760px;margin:0 auto;padding:0 20px 60px}
+section h2{font-size:13px;font-weight:400;color:var(--mute);margin:22px 16px 6px}
+.grp{background:var(--soft);border-radius:12px;overflow:hidden}
+.cw{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:10px 16px;border-top:.5px solid var(--line)}
+.cw:first-child{border-top:0}
+.card{flex:1 1 220px;text-decoration:none;color:inherit;display:block}
+.t{font-size:16px;display:block;line-height:1.3}
+.d{font-size:13px;color:var(--mute);display:block}
+.sels{display:flex;gap:2px;align-items:center}
+select,.del{font:inherit;font-size:14px;color:var(--acc);background:none;border:0;min-height:32px;padding:0 6px;cursor:pointer}
+.del{color:#d70015}
+.del.ask{background:#d70015;color:#fff;border-radius:8px}
+.cw[data-s=drop] .card{opacity:.6}
+.note{max-width:760px;margin:12px auto;padding:0 20px;font-size:13px;color:var(--mute)}
+:focus-visible{outline:2px solid var(--acc)}
 `;
-const HUBHTML=`
-<header class="band"><div class="in">
-  <div>
-    <h1>사이트 저장소</h1>
-    <p>지금 작업 중인 사이트만 먼저 보여요. 카드 아래 왼쪽 칸은 작업 상태, 오른쪽 칸은 필로리 홈페이지에 공개할지예요. 비공개는 나만, 일부 공개는 링크를 아는 사람만, 공개는 모두가 봐요.</p>
-    <div class="count" id="count"></div>
-  </div>
-  <nav class="wall" id="wall" aria-label="전체 사이트 바로가기"></nav>
-</div></header>
-
-<div class="tools"><div class="in" id="tools">
-  <div class="stat" id="stat" role="group" aria-label="상태로 보기"></div>
-  <input id="q" type="search" placeholder="사이트 이름 찾기" aria-label="사이트 이름 찾기">
-</div></div>
-
-<main id="list"></main>
-<p class="band note" id="save"></p>
-<p class="band empty" id="empty">찾는 이름의 사이트가 없어요.</p>
-
-<footer class="band"><div class="in">
-  ‘링크 공개’ 표시가 있는 사이트는 링크만 있으면 누구나 열 수 있고, 나머지는 내 계정에서만 열려요. 2026년 12월 20일 기준으로 정리했어요.
-</div></footer>
-
-`;
+const HUBHTML=`<div class="bar"><div class="stat" id="stat" role="group" aria-label="상태"></div><input id="q" type="search" placeholder="검색" aria-label="검색"></div>
+<main id="list"></main><p class="note" id="save"></p><p class="note" id="empty">없어요</p>`;
 async function hubMount(host){
   const R=host.shadowRoot||host.attachShadow({mode:'open'});
   R.innerHTML='<style>'+HUBCSS+'</style>'+HUBHTML;
@@ -582,9 +572,8 @@ const saved={};
 try{Object.assign(saved,JSON.parse(localStorage.getItem('hub-status')||'{}'))}catch(e){}
 const st=x=>saved[x.id]||defS(x.id);
 const gone=x=>st(x)==='gone';
-const tools=R.getElementById('tools'),stat=R.getElementById('stat'),list=R.getElementById('list'),save=R.getElementById('save');
-tools.insertAdjacentHTML('beforeend',[['all','모든 주제'],...cats.map(k=>[k.id,k.name])].map(([id,n])=>`<button class="chip" data-f="${id}" aria-pressed="${id==='all'}">${esc(n)}</button>`).join(''));
-list.innerHTML=cats.map(k=>`<section class="band" data-c="${k.id}"><div class="in"><h2><i style="background:${k.c}"></i>${esc(k.name)}</h2><p class="sub">${esc(k.sub)}</p><div class="grid">${k.items.map(i=>{const id=idOf(i[2]);return `<div class="cw" data-id="${id}" data-n="${esc(i[0]+' '+i[1])}"><a class="card" style="--c:${k.c}" href="${esc(i[2])}" target="_blank" rel="noopener"><span class="sw"></span><span class="t">${esc(i[0])}</span><span class="d">${esc(i[1])}</span><span class="m">${i[4]?'<em>링크 공개</em>':''}<span>${esc(i[3])}</span></span></a><button class="del" data-del="${id}">목록에서 빼기</button><span class="sels"><select class="st" id="st-${id}" aria-label="${esc(i[0])} 상태">${ST.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select><select class="st vs" id="vs-${id}" aria-label="${esc(i[0])} 필로리 공개 범위">${VS.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select></span></div>`}).join('')}</div></div></section>`).join('');
+const tools=R.getElementById('stat'),stat=R.getElementById('stat'),list=R.getElementById('list'),save=R.getElementById('save');
+list.innerHTML=cats.map(k=>`<section data-c="${k.id}"><h2>${esc(k.name)}</h2><div class="grp">${k.items.map(i=>{const id=idOf(i[2]);return `<div class="cw" data-id="${id}" data-n="${esc(i[0]+' '+i[1])}"><a class="card" href="${esc(i[2])}" target="_blank" rel="noopener"><span class="t">${esc(i[0])}</span><span class="d">${esc(i[1])}</span></a><span class="sels"><select class="st" aria-label="${esc(i[0])} 상태">${ST.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select><select class="st vs" aria-label="${esc(i[0])} 공개 범위">${VS.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select><button class="del" data-del="${id}">빼기</button></span></div>`}).join('')}</div></section>`).join('');
 let f='all',sf='work';
 try{sf=localStorage.getItem('hub-view')||'work'}catch(e){}
 const q=R.getElementById('q'),empty=R.getElementById('empty');
@@ -592,36 +581,33 @@ function apply(){
  const s=q.value.trim().toLowerCase();let shown=0;
  const cnt={};all.forEach(x=>cnt[st(x)]=(cnt[st(x)]||0)+1);const live=all.length-(cnt.gone||0);
  stat.innerHTML=[...ST,['all','전체'],...(cnt.gone?[['gone','뺀 것']]:[])].map(([v,n])=>`<button class="chip" data-s="${v}" aria-pressed="${v===sf}">${n}<b>${v==='all'?live:(cnt[v]||0)}</b></button>`).join('');
- list.querySelectorAll('.cw').forEach(c=>{const x=all.find(y=>y.id===c.dataset.id);const v=st(x);c.dataset.s=v;const db_=c.querySelector('.del');db_.textContent=v==='gone'?'되돌리기':'목록에서 빼기';db_.classList.remove('ask');const sel=c.querySelector('select.st:not(.vs)');if(sel.value!==v&&R.activeElement!==sel)sel.value=v;const vs=c.querySelector('select.vs');const w=vOf(c.dataset.id);if(vs.value!==w&&R.activeElement!==vs)vs.value=w});
+ list.querySelectorAll('.cw').forEach(c=>{const x=all.find(y=>y.id===c.dataset.id);const v=st(x);c.dataset.s=v;const db_=c.querySelector('.del');db_.textContent=v==='gone'?'되돌리기':'빼기';db_.classList.remove('ask');const sel=c.querySelector('select.st:not(.vs)');if(sel.value!==v&&R.activeElement!==sel)sel.value=v;const vs=c.querySelector('select.vs');const w=vOf(c.dataset.id);if(vs.value!==w&&R.activeElement!==vs)vs.value=w});
  const vis=[];
  list.querySelectorAll('section').forEach(sec=>{
   const okCat=f==='all'||sec.dataset.c===f;let n=0;
   sec.querySelectorAll('.cw').forEach(c=>{const v=okCat&&(sf==='all'?c.dataset.s!=='gone':c.dataset.s===sf)&&(!s||c.dataset.n.toLowerCase().includes(s));c.style.display=v?'':'none';if(v){n++;vis.push(c.dataset.id)}});
   sec.style.display=n?'':'none';shown+=n;
  });
- const vx=all.filter(x=>vis.includes(x.id));
- R.getElementById('wall').innerHTML=vx.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener" style="background:${x.k.c}" title="${esc(x.t)}">${esc(x.t)}</a>`).join('');
- R.getElementById('count').innerHTML=[[cnt.work||0,'작업 중'],[cnt.key||0,'중요'],[cnt.drop||0,'버릴 것']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
  empty.style.display=shown?'none':'block';
 }
 let db=null;
 async function put(id,v){
  saved[id]=v;try{localStorage.setItem('hub-status',JSON.stringify(saved))}catch(e){}
  apply();
- if(db){try{await db.doc('status/'+id).set({s:v});save.textContent='저장됐어요.'}catch(e){save.textContent='저장하지 못했어요. 이 기기에는 남아 있어요.'}}else save.textContent='이 기기에만 저장됐어요.';
+ if(db){try{await db.doc('status/'+id).set({s:v});save.textContent=''}catch(e){save.textContent='저장하지 못했어요. 이 기기에는 남아 있어요.'}}else save.textContent='';
  if(v==='gone')goneIds.add(id);else goneIds.delete(id);
  view();
- if(v==='gone')save.textContent='목록과 달력에서 뺐어요. 사이트 자체는 지워지지 않았고, 위의 "뺀 것"에서 되돌릴 수 있어요.';
+ if(v==='gone')save.textContent='뺐어요. "뺀 것"에서 되돌릴 수 있어요.';
 }
 q.addEventListener('input',apply);
 tools.addEventListener('click',e=>{const b=e.target.closest('.chip[data-f]');if(b){f=b.dataset.f;tools.querySelectorAll('.chip[data-f]').forEach(c=>c.setAttribute('aria-pressed',c===b));apply();return}
  const s=e.target.closest('.chip[data-s]');if(s){sf=s.dataset.s;try{localStorage.setItem('hub-view',sf)}catch(e){}apply()}});
 list.addEventListener('change',e=>{const sel=e.target.closest('select.st');if(!sel)return;const id=sel.closest('.cw').dataset.id;if(sel.classList.contains('vs'))putV(id,sel.value);else put(id,sel.value)});
 list.addEventListener('click',e=>{
- R.querySelectorAll('.del.ask').forEach(b=>{if(b!==e.target)b.classList.remove('ask'),b.textContent='목록에서 빼기'});
+ R.querySelectorAll('.del.ask').forEach(b=>{if(b!==e.target)b.classList.remove('ask'),b.textContent='빼기'});
  const b=e.target.closest('.del');if(!b)return;const id=b.dataset.del,x=all.find(y=>y.id===id);
  if(gone(x)){put(id,'work');return}
- if(!b.classList.contains('ask')){b.classList.add('ask');b.textContent='한 번 더 누르면 빼요';return}
+ if(!b.classList.contains('ask')){b.classList.add('ask');b.textContent='정말 빼기';return}
  put(id,'gone');save.textContent='목록에서 뺐어요. 사이트 자체는 지워지지 않았고, 위의 "뺀 것"에서 되돌릴 수 있어요.';
 });
 async function putV(id,v){
@@ -641,12 +627,12 @@ apply();
 
 function pubHub(){
   const ms=cfg.sections.find(s=>s.kind==='made'),L=(ms?ms.items:[]).filter(i=>!i.hide&&safe(i.url)&&i.vis==='public').sort((a,b)=>(dayOf(b.date)<dayOf(a.date))?-1:1);
-  return `<main><h2>사이트 저장소</h2>${L.length?`<div class="grid">${L.map(i=>`<a class="card" href="${esc(i.url)}" target="_blank" rel="noopener"><b>${esc(i.title||'')}</b>${i.desc?`<p>${esc(i.desc)}</p>`:''}<small>${esc(dayOf(i.date))} ↗</small></a>`).join('')}</div>`:'<p class="hint">아직 공개한 사이트가 없어요.</p>'}</main>`;
+  return `<main><h2>사이트</h2>${L.length?`<div class="grid">${L.map(i=>`<a class="card" href="${esc(i.url)}" target="_blank" rel="noopener"><b>${esc(i.title||'')}</b>${i.desc?`<p>${esc(i.desc)}</p>`:''}<small>${esc(dayOf(i.date))} ↗</small></a>`).join('')}</div>`:''}</main>`;
 }
 function tabs(){
   if(document.getElementById('tabs'))return;
   const nav=document.createElement('nav');nav.id='tabs';nav.setAttribute('aria-label','탭');
-  nav.innerHTML='<button data-tab="home" aria-pressed="true">홈</button><button data-tab="hub" aria-pressed="false">사이트 저장소</button>'+(SNAP?'<span>내 화면에는 모든 사이트가 보여요</span>':'');
+  nav.innerHTML='<div class="tg"><button data-tab="home" aria-pressed="true">홈</button><button data-tab="hub" aria-pressed="false">저장소</button></div>';
   document.body.insertBefore(nav,app);
   const hub=document.createElement('section');hub.id='hubtab';hub.hidden=true;hub.title='필로리의 사이트 저장소';
   hub.innerHTML='';
