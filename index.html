@@ -239,7 +239,7 @@ function igDay(u){const m=String(u).match(/instagram\.com\/(?:[\w.]+\/)?(?:p|ree
   const A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';let n=0n;for(const c of m[1].slice(0,11)){const i=A.indexOf(c);if(i<0)return'';n=n*64n+BigInt(i)}
   const t=new Date(Number((n>>23n)+1314220021721n));if(isNaN(t)||t.getFullYear()<2011||t>new Date(Date.now()+864e5))return'';return t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())}
 const goneIds=new Set();
-const keyOf=u=>String(u).includes('vercel')?'byeol':String(u).split('/').pop();
+const keyOf=u=>/vercel\.app/.test(u)?String(u).split('//')[1].split('.')[0]:String(u).split('/').pop();
 const shownItem=(s,i)=>s.kind!=='made'||(SNAP?!goneIds.has(keyOf(i.url)):i.vis==='public');
 const VL={private:'비공개',unlisted:'일부 공개',public:'공개'};
 const KN={video:'영상',insta:'인스타',blog:'글',made:'만든 것'};
@@ -564,7 +564,7 @@ const VS=[['private','비공개'],['unlisted','일부 공개'],['public','공개
 const findMade=x=>{const ms=cfg.sections.find(s=>s.kind==='made');return ms&&ms.items.find(i=>idOf(i.url)===x.id)};
 const vOf=id=>{const x=all.find(y=>y.id===id),m=x&&findMade(x);return(m&&m.vis)||'private'};
 async function commitCfg(){let art=null;try{art=await window.claude?.use?.('artifact')}catch(e){}if(!art)return false;try{await art.publish(build(stripFeed(cfg)));return true}catch(e){return false}}
-const idOf=u=>u.includes('vercel')?'byeol':u.split('/').pop();
+const idOf=u=>/vercel\.app/.test(u)?u.split('//')[1].split('.')[0]:u.split('/').pop();
 const defS=id=>Object.keys(DEF).find(k=>DEF[k].includes(id))||'keep';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const all=cats.flatMap(k=>k.items.map(i=>({k,t:i[0],d:i[1],u:i[2],w:i[3],p:i[4],id:idOf(i[2])})));
