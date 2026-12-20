@@ -199,7 +199,9 @@ function dayOf(d){
 function igDay(u){const m=String(u).match(/instagram\.com\/(?:[\w.]+\/)?(?:p|reel|reels|tv)\/([\w-]{6,})/);if(!m)return'';
   const A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';let n=0n;for(const c of m[1].slice(0,11)){const i=A.indexOf(c);if(i<0)return'';n=n*64n+BigInt(i)}
   const t=new Date(Number((n>>23n)+1314220021721n));if(isNaN(t)||t.getFullYear()<2011||t>new Date(Date.now()+864e5))return'';return t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())}
-const shownItem=(s,i)=>s.kind!=='made'||SNAP||i.vis==='public';
+const goneIds=new Set();
+const keyOf=u=>String(u).includes('vercel')?'byeol':String(u).split('/').pop();
+const shownItem=(s,i)=>s.kind!=='made'||(SNAP?!goneIds.has(keyOf(i.url)):i.vis==='public');
 const VL={private:'비공개',unlisted:'일부 공개',public:'공개'};
 const KN={video:'영상',insta:'인스타',blog:'글',made:'만든 것'};
 const KC={video:'#e02424',insta:'#c13584',blog:'#03a94e',made:'#2f5bd3'};
@@ -607,10 +609,9 @@ async function put(id,v){
  saved[id]=v;try{localStorage.setItem('hub-status',JSON.stringify(saved))}catch(e){}
  apply();
  if(db){try{await db.doc('status/'+id).set({s:v});save.textContent='저장됐어요.'}catch(e){save.textContent='저장하지 못했어요. 이 기기에는 남아 있어요.'}}else save.textContent='이 기기에만 저장됐어요.';
- const x=all.find(y=>y.id===id),m=x&&findMade(x);
- if(m&&(v==='gone')!==!!m.hide){if(v==='gone'){m.hide=true;m.vis='private'}else delete m.hide;
-  save.textContent='저장하는 중이에요. 달력에서도 '+(v==='gone'?'빠져요':'다시 나와요')+'…';location.hash='hub';
-  if(!(await commitCfg()))save.textContent='달력에서 빼지 못했어요. 잠시 뒤 다시 눌러 주세요.'}
+ if(v==='gone')goneIds.add(id);else goneIds.delete(id);
+ view();
+ if(v==='gone')save.textContent='목록과 달력에서 뺐어요. 사이트 자체는 지워지지 않았고, 위의 "뺀 것"에서 되돌릴 수 있어요.';
 }
 q.addEventListener('input',apply);
 tools.addEventListener('click',e=>{const b=e.target.closest('.chip[data-f]');if(b){f=b.dataset.f;tools.querySelectorAll('.chip[data-f]').forEach(c=>c.setAttribute('aria-pressed',c===b));apply();return}
@@ -657,8 +658,11 @@ function tabs(){
     if(!h&&location.hash==='#hub')history.replaceState(null,'',location.pathname);});
   if(SNAP&&location.hash==='#hub')nav.querySelector('[data-tab=hub]').click();
 }
+function watchGone(){(async()=>{let d=null;try{d=await window.claude?.use?.('db')}catch(e){}if(!d)return;
+  d.collection('status').onSnapshot(snap=>{const nx=new Set();snap.docs.forEach(x=>{if(x.data()?.s==='gone')nx.add(x.id)});
+    if(nx.size===goneIds.size&&[...nx].every(k=>goneIds.has(k)))return;goneIds.clear();nx.forEach(k=>goneIds.add(k));view()},()=>{})})()}
 function start(data){
-  tabs();
+  tabs();if(SNAP)watchGone();
   if(HOSTED){loadHosted();return}
   if(!window.claude){try{const l=localStorage.getItem('hub-cfg');if(l)cfg=JSON.parse(l)}catch(e){}}
   if(data&&data.draft){draft=data.draft;open=data.open||{}}
