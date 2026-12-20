@@ -96,6 +96,11 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);display
 .lnk{background:none;border:0;padding:8px 0;color:var(--mute);cursor:pointer;min-height:44px}
 .lnk:hover{color:var(--ink)}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px max(16px,calc(50% - 360px));flex-wrap:wrap}
+#tabs button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;font-size:14px}
+#tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#tabs span{font-size:12px;color:var(--mute);margin-left:auto}
+#hubtab{min-height:85vh}#hubtab[hidden],#app[hidden]{display:none}#hubtab>a{display:block;padding:40px 20px;text-align:center}
 /* editor */
 #ed{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:9}
 #ed[hidden]{display:none}
@@ -122,7 +127,7 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;f
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div id="app"><main><header><h1>필로리</h1></header></main></div>
-<script id="cfg" type="application/json">{"v":1,"name":"필로리","intro":"Philosopher Lee","sections":[{"id":"cal","kind":"cal","title":"달력","show":true,"accounts":[],"items":[]},{"id":"video","kind":"video","title":"영상","show":true,"accounts":[{"label":"YouTube @pianiko","url":"https://www.youtube.com/@pianiko"},{"label":"YouTube @philoleee","url":"https://www.youtube.com/@philoleee"},{"label":"YouTube @노베에서인서울","url":"https://www.youtube.com/@노베에서인서울"}],"projects":[],"items":[]},{"id":"insta","kind":"insta","title":"인스타그램","show":true,"accounts":[{"label":"Instagram @philoleeee","url":"https://www.instagram.com/philoleeee/","avatar":"avatars/yt0.jpg"}],"items":[]},{"id":"blog","kind":"blog","title":"글","show":true,"accounts":[{"label":"블로그 philoleee","url":"https://blog.naver.com/philoleee"},{"label":"블로그 nobase_inseoul","url":"https://blog.naver.com/nobase_inseoul"}],"items":[]},{"id":"made","kind":"made","title":"만든 것","show":true,"accounts":[],"items":[{"url":"https://claude.ai/artifact/MnnvV5sLo6xyJFuLqSMBig","title":"필로리의 사이트 저장소","desc":"만든 사이트를 주제와 상태별로 모아 보는 곳","date":"2026-12-20"},{"url":"https://claude.ai/artifact/Lby5VNRJS3QnZBwkp88Jht","title":"공부코칭 단축 명령","desc":"코칭할 때 자주 쓰는 명령 모음","date":"2026-12-19"},{"url":"https://claude.ai/artifact/EakmDU5cWfA2Nj61SLXUUQ","title":"엘프 계산기 배우기","desc":"계산기 사용법을 익히는 연습 페이지","date":"2026-12-19"},{"url":"https://claude.ai/artifact/EuQYGXLLXTSGUGVfw8YUNY","title":"Santa 2026 내 현황","desc":"Santa 2026 진행 상황 대시보드","date":"2026-12-19"},{"url":"https://claude.ai/artifact/SpNMoLbYV9UtxTWpaK7y3g","title":"글 기반 SNS","desc":"글을 중심으로 나누는 SNS","date":"2026-12-17"},{"url":"https://claude.ai/artifact/G14nmYXnzYXFUPBU4nvwCY","title":"친구 수집","desc":"좋아하는 사람을 카드로 모으는 친구 앨범 앱","date":"2026-12-16"},{"url":"https://byeol-seojae.vercel.app","title":"별의 서재","desc":"생년월일시로 출생 차트를 계산하고 운세와 궁합까지 보는 사이트","date":"2026-12-14"},{"url":"https://claude.ai/artifact/2hJjjbtbepQLE2C7ZY7u45","title":"하우스가 도는 원리","desc":"출생 시각에 따라 하우스 칸이 바뀌는 원리를 움직여 보기","date":"2026-12-12"},{"url":"https://claude.ai/artifact/EGq5JDvhtfKhAc6xFt57mj","title":"내 네이탈 차트 연습장","desc":"내 차트 옆에 행성, 별자리, 하우스 뜻을 두고 해석 연습","date":"2026-12-12"},{"url":"https://claude.ai/artifact/8i9ace3MppWRhGqLmyHcrL","title":"점성술 나흘 공부장","desc":"나흘 동안 점성술 기초를 공부하는 노트","date":"2026-12-10"},{"url":"https://claude.ai/artifact/BVwy4QEiAH2oi5MXxkpwcR","title":"팔체질 자료 정리","desc":"8체질 이론과 체질별 음식 자료를 출처 등급과 함께 정리","date":"2026-12-06"},{"url":"https://claude.ai/artifact/J98TibArqMetv3BDNBJCHJ","title":"Minseo Kim","desc":"작품을 벽에 걸듯 보여주는 작가 포트폴리오","date":"2026-12-02"},{"url":"https://claude.ai/artifact/7PhghAjtitgavCuwUNmwp1","title":"학자 키우기","desc":"니체의 생애를 따라 걷는 픽셀 독서 RPG","date":"2026-12-01"},{"url":"https://claude.ai/artifact/LMrActBBa4yAqdRvtZqdgr","title":"JC名石","desc":"돌 상품 판매 사이트","date":"2026-11-23"},{"url":"https://claude.ai/artifact/1JjGkvUDBmCq6HoHxyh1Kh","title":"8체질 음식 검사","desc":"음식 반응으로 8체질을 가늠해 보는 검사","date":"2026-11-15"},{"url":"https://claude.ai/artifact/5Jm71RgLqRs1wgTZuQm7Rr","title":"성경 파이터","desc":"성경 인물로 싸우는 대전 게임","date":"2026-11-14"},{"url":"https://claude.ai/artifact/XbSUkbjLuERjzMbffggbW5","title":"서생 키우기","desc":"조선의 어린 유생을 키워 식년시 급제를 노리는 육성 게임","date":"2026-11-11"},{"url":"https://claude.ai/artifact/KuStXJHiyaZwV5YDwtpS5d","title":"Study Planner","desc":"공부 계획을 세우고 체크하는 플래너","date":"2026-11-10"},{"url":"https://claude.ai/artifact/A9ENFkrKCoWnGZpmJDvAn4","title":"유형 도감","desc":"MBTI, 애니어그램, 사주, 팔체질 등 검사 결과를 프로필에 모으는 사이트","date":"2026-11-07"},{"url":"https://claude.ai/artifact/K6Nj2Bdr6Tr6T9CKR2TQLT","title":"노베인서울 공부코칭","desc":"9등급에서 인서울까지, 코칭 소개 페이지","date":"2026-10-30"}]}]}</script>
+<script id="cfg" type="application/json">{"v":1,"name":"필로리","intro":"Philosopher Lee","sections":[{"id":"cal","kind":"cal","title":"달력","show":true,"accounts":[],"items":[]},{"id":"video","kind":"video","title":"영상","show":true,"accounts":[{"label":"YouTube @pianiko","url":"https://www.youtube.com/@pianiko"},{"label":"YouTube @philoleee","url":"https://www.youtube.com/@philoleee"},{"label":"YouTube @노베에서인서울","url":"https://www.youtube.com/@노베에서인서울"}],"projects":[],"items":[]},{"id":"insta","kind":"insta","title":"인스타그램","show":true,"accounts":[{"label":"Instagram @philoleeee","url":"https://www.instagram.com/philoleeee/","avatar":"avatars/yt0.jpg"}],"items":[]},{"id":"blog","kind":"blog","title":"글","show":true,"accounts":[{"label":"블로그 philoleee","url":"https://blog.naver.com/philoleee"},{"label":"블로그 nobase_inseoul","url":"https://blog.naver.com/nobase_inseoul"}],"items":[]},{"id":"made","kind":"made","title":"만든 것","show":true,"accounts":[],"items":[{"url":"https://claude.ai/artifact/MnnvV5sLo6xyJFuLqSMBig","title":"필로리의 사이트 저장소","desc":"만든 사이트를 주제와 상태별로 모아 보는 곳","date":"2026-12-20","hide":true},{"url":"https://claude.ai/artifact/Lby5VNRJS3QnZBwkp88Jht","title":"공부코칭 단축 명령","desc":"코칭할 때 자주 쓰는 명령 모음","date":"2026-12-19","hide":true},{"url":"https://claude.ai/artifact/EakmDU5cWfA2Nj61SLXUUQ","title":"엘프 계산기 배우기","desc":"계산기 사용법을 익히는 연습 페이지","date":"2026-12-19","hide":true},{"url":"https://claude.ai/artifact/EuQYGXLLXTSGUGVfw8YUNY","title":"Santa 2026 내 현황","desc":"Santa 2026 진행 상황 대시보드","date":"2026-12-19","hide":true},{"url":"https://claude.ai/artifact/SpNMoLbYV9UtxTWpaK7y3g","title":"글 기반 SNS","desc":"글을 중심으로 나누는 SNS","date":"2026-12-17","hide":true},{"url":"https://claude.ai/artifact/G14nmYXnzYXFUPBU4nvwCY","title":"친구 수집","desc":"좋아하는 사람을 카드로 모으는 친구 앨범 앱","date":"2026-12-16","hide":true},{"url":"https://byeol-seojae.vercel.app","title":"별의 서재","desc":"생년월일시로 출생 차트를 계산하고 운세와 궁합까지 보는 사이트","date":"2026-12-14","hide":true},{"url":"https://claude.ai/artifact/2hJjjbtbepQLE2C7ZY7u45","title":"하우스가 도는 원리","desc":"출생 시각에 따라 하우스 칸이 바뀌는 원리를 움직여 보기","date":"2026-12-12","hide":true},{"url":"https://claude.ai/artifact/EGq5JDvhtfKhAc6xFt57mj","title":"내 네이탈 차트 연습장","desc":"내 차트 옆에 행성, 별자리, 하우스 뜻을 두고 해석 연습","date":"2026-12-12","hide":true},{"url":"https://claude.ai/artifact/8i9ace3MppWRhGqLmyHcrL","title":"점성술 나흘 공부장","desc":"나흘 동안 점성술 기초를 공부하는 노트","date":"2026-12-10","hide":true},{"url":"https://claude.ai/artifact/BVwy4QEiAH2oi5MXxkpwcR","title":"팔체질 자료 정리","desc":"8체질 이론과 체질별 음식 자료를 출처 등급과 함께 정리","date":"2026-12-06","hide":true},{"url":"https://claude.ai/artifact/J98TibArqMetv3BDNBJCHJ","title":"Minseo Kim","desc":"작품을 벽에 걸듯 보여주는 작가 포트폴리오","date":"2026-12-02","hide":true},{"url":"https://claude.ai/artifact/7PhghAjtitgavCuwUNmwp1","title":"학자 키우기","desc":"니체의 생애를 따라 걷는 픽셀 독서 RPG","date":"2026-12-01","hide":true},{"url":"https://claude.ai/artifact/LMrActBBa4yAqdRvtZqdgr","title":"JC名石","desc":"돌 상품 판매 사이트","date":"2026-11-23","hide":true},{"url":"https://claude.ai/artifact/1JjGkvUDBmCq6HoHxyh1Kh","title":"8체질 음식 검사","desc":"음식 반응으로 8체질을 가늠해 보는 검사","date":"2026-11-15","hide":true},{"url":"https://claude.ai/artifact/5Jm71RgLqRs1wgTZuQm7Rr","title":"성경 파이터","desc":"성경 인물로 싸우는 대전 게임","date":"2026-11-14","hide":true},{"url":"https://claude.ai/artifact/XbSUkbjLuERjzMbffggbW5","title":"서생 키우기","desc":"조선의 어린 유생을 키워 식년시 급제를 노리는 육성 게임","date":"2026-11-11","hide":true},{"url":"https://claude.ai/artifact/KuStXJHiyaZwV5YDwtpS5d","title":"Study Planner","desc":"공부 계획을 세우고 체크하는 플래너","date":"2026-11-10","hide":true},{"url":"https://claude.ai/artifact/A9ENFkrKCoWnGZpmJDvAn4","title":"유형 도감","desc":"MBTI, 애니어그램, 사주, 팔체질 등 검사 결과를 프로필에 모으는 사이트","date":"2026-11-07","hide":true},{"url":"https://claude.ai/artifact/K6Nj2Bdr6Tr6T9CKR2TQLT","title":"노베인서울 공부코칭","desc":"9등급에서 인서울까지, 코칭 소개 페이지","date":"2026-10-30","hide":true}]}]}</script>
 <script id="appjs">
 {
 const SNAP=!!window.__SNAP,EMBED=!SNAP&&!/claude|anthropic/.test(location.hostname),HOSTED=(EMBED&&!window.claude)||SNAP;
@@ -191,13 +196,16 @@ function dayOf(d){
   m=d.match(/^(\d{4})[.\/-] ?(\d{1,2})[.\/-] ?(\d{1,2})/);if(m)return m[1]+'-'+pad(m[2])+'-'+pad(m[3]);
   const t=new Date(d);return isNaN(t)?'':t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate());
 }
+function igDay(u){const m=String(u).match(/instagram\.com\/(?:[\w.]+\/)?(?:p|reel|reels|tv)\/([\w-]{6,})/);if(!m)return'';
+  const A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';let n=0n;for(const c of m[1].slice(0,11)){const i=A.indexOf(c);if(i<0)return'';n=n*64n+BigInt(i)}
+  const t=new Date(Number((n>>23n)+1314220021721n));if(isNaN(t)||t.getFullYear()<2011||t>new Date(Date.now()+864e5))return'';return t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())}
 const KN={video:'영상',insta:'인스타',blog:'글',made:'만든 것'};
 const KC={video:'#e02424',insta:'#c13584',blog:'#03a94e',made:'#2f5bd3'};
 function entries(){
   const L=[];
   cfg.sections.filter(s=>s.show&&s.kind!=='cal').forEach(s=>{
     [...s.items,...(s.projects||[]).filter(p=>p.show!==false).flatMap(p=>p.items)].forEach(i=>{
-      if(i.hide||!safe(i.url))return;const day=dayOf(i.date);if(!day)return;
+      if(i.hide||!safe(i.url))return;const day=dayOf(i.date)||(s.kind==='insta'?igDay(i.url):'');if(!day)return;
       L.push({k:s.kind,it:i,day,t:i.title||dflt[s.kind]});
     });
   });
@@ -337,7 +345,7 @@ const vl=(s,p)=>p<0?s.items:s.projects[p].items;
 function build(c){
   const css=document.getElementById('css').textContent,js=document.getElementById('appjs').textContent;
   const head=document.head.querySelector('meta[name="claude:search"]');
-  return '<!DOCTYPE html>\n<html lang="ko"><head>\n<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<title>'+esc(c.name)+'</title>\n<meta name="claude:search" content="'+esc(head?head.content:'')+'">\n<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">\n<style id="css">'+css+'</style></head><body>\n<div id="app"><main><header><h1>'+esc(c.name)+'</h1></header></main></div>\n<script id="cfg" type="application/json">'+JSON.stringify(c).replace(/</g,'\\u003c')+'<\/script>\n<script id="appjs">'+js+'<\/script>\n</body></html>';
+  return '<!DOCTYPE html>\n<html lang="ko"><head>\n<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<title>'+esc(c.name)+'</title>\n<meta name="claude:search" content="'+esc(head?head.content:'')+'">\n<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">\n<style id="css">'+css+'</style></head><body>\n<div id="app"><main><header><h1>'+esc(c.name)+'</h1></header></main></div>\n<script id="cfg" type="application/json">'+JSON.stringify(c).replace(/</g,'\\u003c')+'<\/script>\n'+(SNAP?'<script>window.__SNAP=1<\/script>\n':'')+'<script id="appjs">'+js+'<\/script>\n</body></html>';
 }
 
 const REPO='philolee1229-hub/philolee1229-hub.github.io';
@@ -445,6 +453,7 @@ document.addEventListener('change',e=>{
   else if(t.dataset.vmv){const[s,p,i]=pair(t.dataset.vmv),to=+t.value,S=draft.sections[s];const[it]=vl(S,p).splice(i,1);vl(S,to).push(it);editor()}
   else if(t.dataset.ih){const[s,i]=pair(t.dataset.ih);draft.sections[s].items[i].hide=!t.checked;editor()}
 });
+document.addEventListener('input',e=>{const t=e.target;if(!draft||!t.id||!t.id.startsWith('nu-'))return;const d=igDay(t.value),f=document.getElementById('nda-'+t.id.slice(3));if(d&&f)f.value=d});
 document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.op)open[d.dataset.op]=d.open},true);
 
 function stripFeed(c){c=JSON.parse(JSON.stringify(c));c.sections.forEach(s=>{s.items=s.items.filter(i=>!i.feed)});return c}
@@ -466,7 +475,21 @@ async function loadHosted(){
   try{const r=await fetch('profiles.json',{cache:'no-store'});if(r.ok)PROF=await r.json()}catch(e){}
   view();
 }
+const HUB='https://claude.ai/artifact/MnnvV5sLo6xyJFuLqSMBig';
+function tabs(){
+  if(!SNAP||document.getElementById('tabs'))return;
+  const nav=document.createElement('nav');nav.id='tabs';nav.setAttribute('aria-label','탭');
+  nav.innerHTML='<button data-tab="home" aria-pressed="true">홈</button><button data-tab="hub" aria-pressed="false">사이트 저장소</button><span>나만 보는 탭이에요</span>';
+  document.body.insertBefore(nav,app);
+  const hub=document.createElement('section');hub.id='hubtab';hub.hidden=true;hub.title='필로리의 사이트 저장소';
+  hub.innerHTML='<a href="'+HUB+'" target="_blank" rel="noopener">필로리의 사이트 저장소 열기 ↗</a>';
+  app.after(hub);let done=0;
+  nav.addEventListener('click',async e=>{const b=e.target.closest('[data-tab]');if(!b)return;const h=b.dataset.tab==='hub';
+    nav.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',x===b));app.hidden=h;hub.hidden=!h;
+    if(h&&!done){done=1;try{const em=await window.claude?.use?.('embed');await em?.render?.(hub,{server:'Artifacts',tool:'render_artifact',input:{slug:HUB}})}catch(err){}}});
+}
 function start(data){
+  tabs();
   if(HOSTED){loadHosted();return}
   if(!window.claude){try{const l=localStorage.getItem('hub-cfg');if(l)cfg=JSON.parse(l)}catch(e){}}
   if(data&&data.draft){draft=data.draft;open=data.open||{}}
