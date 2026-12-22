@@ -166,7 +166,7 @@ footer{border:0}
 :focus-visible{outline:2px solid var(--acc)}
 
 .stats h2{margin:28px 0 10px}
-.sn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.sn{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;margin-bottom:10px}
 .sn div{background:var(--soft);border-radius:14px;padding:14px}
 .sn b{display:block;font-size:clamp(18px,5.4vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1.2}
 .sn span{font-size:13px;color:var(--mute)}
@@ -527,7 +527,7 @@ let VUPD='';
 function mergeFeed(list){
   const s=cfg.sections.find(x=>x.kind==='video');if(!s||!Array.isArray(list))return;
   const seen=new Set([...s.items,...(s.projects||[]).flatMap(p=>p.items)].map(i=>ytId(i.url)));
-  list.forEach(v=>{if(v&&/^[\w-]{11}$/.test(v.id)&&!seen.has(v.id)){seen.add(v.id);s.items.push({url:'https://www.youtube.com/watch?v='+v.id,title:String(v.title||''),ch:String(v.channel||''),short:!!v.short,date:String(v.published||''),views:Number.isFinite(v.views)?v.views:null,likes:Number.isFinite(v.likes)?v.likes:null,feed:1})}});
+  list.forEach(v=>{if(v&&/^[\w-]{11}$/.test(v.id)&&!seen.has(v.id)){seen.add(v.id);s.items.push({url:'https://www.youtube.com/watch?v='+v.id,title:String(v.title||''),ch:String(v.channel||''),short:!!v.short,date:String(v.published||''),views:Number.isFinite(v.views)?v.views:null,likes:Number.isFinite(v.likes)?v.likes:null,comments:Number.isFinite(v.comments)?v.comments:null,feed:1})}});
 }
 function mergeBlogs(list){
   const s=cfg.sections.find(x=>x.kind==='blog');if(!s||!Array.isArray(list))return;
@@ -660,9 +660,9 @@ function statsHtml(){
   const I=is?is.items.filter(i=>!i.hide).length:0;
   let when='';if(VUPD){const t=new Date(VUPD);if(!isNaN(t)){const hr=t.getHours();when=`${t.getMonth()+1}월 ${t.getDate()}일 ${hr<12?'오전':'오후'} ${hr%12||12}시 기준`}}
   const thumb=i=>{const id=ytId(i.url);return id?(SNAP?`thumbs/${id}.jpg`:`https://i.ytimg.com/vi/${id}/mqdefault.jpg`):''};
-  return `<main class="stats"><h2>유튜브</h2>${V.length?`<div class="sn"><div><b>${nf(sum(V,'views'))}</b><span>조회수</span></div><div><b>${nf(sum(V,'likes'))}</b><span>좋아요</span></div><div><b>${nf(V.length)}</b><span>영상</span></div></div>
+  return `<main class="stats"><h2>유튜브</h2>${V.length?`<div class="sn"><div><b>${nf(sum(V,'views'))}</b><span>조회수</span></div><div><b>${nf(sum(V,'likes'))}</b><span>좋아요</span></div>${V.some(i=>typeof i.comments==='number')?`<div><b>${nf(sum(V,'comments'))}</b><span>댓글</span></div>`:''}<div><b>${nf(V.length)}</b><span>영상</span></div></div>
   <div class="sg">${chs.map(c=>{const L=V.filter(i=>i.ch===c);return `<div class="sr"><div class="gr"><b>${esc(c)}</b><span>영상 ${nf(L.length)}개</span></div><div class="rt"><b>${nf(sum(L,'views'))}</b><span>조회수 · 좋아요 ${nf(sum(L,'likes'))}</span></div></div>`}).join('')}</div>
-  <p class="sc">인기 영상</p><div class="sg">${top.map(i=>`<a class="sr" href="${esc(i.url)}" target="_blank" rel="noopener">${thumb(i)?`<img src="${esc(thumb(i))}" alt="" loading="lazy" onerror="this.remove()">`:''}<div class="gr"><b>${esc(i.title||'영상')}</b><span>${esc(i.ch||'')}</span></div><div class="rt"><b>${nf(i.views)}</b><span>좋아요 ${nf(i.likes)}</span></div></a>`).join('')}</div>`:'<p class="sc">아직 가져온 숫자가 없어요.</p>'}
+  <p class="sc">인기 영상</p><div class="sg">${top.map(i=>`<a class="sr" href="${esc(i.url)}" target="_blank" rel="noopener">${thumb(i)?`<img src="${esc(thumb(i))}" alt="" loading="lazy" onerror="this.remove()">`:''}<div class="gr"><b>${esc(i.title||'영상')}</b><span>${esc(i.ch||'')}</span></div><div class="rt"><b>${nf(i.views)}</b><span>좋아요 ${nf(i.likes)}${typeof i.comments==='number'?' · 댓글 '+nf(i.comments):''}</span></div></a>`).join('')}</div>`:'<p class="sc">아직 가져온 숫자가 없어요.</p>'}
   <h2>블로그</h2><div class="sg"><div class="sr"><div class="gr"><b>글 ${nf(B.length)}개</b><span>최근 30일 ${nf(recent)}개</span></div></div></div><p class="sc">네이버는 조회수와 댓글 수를 로그인 없이는 내주지 않아요.</p>
   <h2>인스타그램</h2><div class="sg"><div class="sr"><div class="gr"><b>게시물 ${nf(I)}개</b><span>조회수, 좋아요, 댓글은 계정을 연결해야 가져와요</span></div></div></div>
   ${when?`<p class="sc">${when}. 한 시간마다 새로 가져와요.</p>`:''}</main>`;
