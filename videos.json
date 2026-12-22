@@ -1,319 +1,410 @@
 {
+ "updated": "2026-12-22T09:58:19Z",
  "videos": [
   {
    "id": "Pld99pJCmIk",
    "title": "여러분들의 취미는 무엇인가요",
    "short": false,
    "published": "2026-11-19T08:17:22+00:00",
-   "channel": "@philoleee"
+   "channel": "@philoleee",
+   "views": 97,
+   "likes": 2
   },
   {
    "id": "a2FW654q434",
    "title": "아이들은 모두 천재다, 발견하질 못할 뿐",
    "short": false,
    "published": "2026-11-17T11:30:30+00:00",
-   "channel": "@philoleee"
+   "channel": "@philoleee",
+   "views": 148,
+   "likes": 3
   },
   {
    "id": "EglLpG4iUBI",
    "title": "ai시대 한국교육은 너무 느리다",
    "short": false,
    "published": "2026-11-17T10:46:55+00:00",
-   "channel": "@philoleee"
+   "channel": "@philoleee",
+   "views": 58,
+   "likes": 4
   },
   {
    "id": "WzSZGO9ZIYk",
    "title": "노베 중3을 위한 공부법",
    "short": false,
    "published": "2026-11-10T19:03:50+00:00",
-   "channel": "@노베에서인서울"
+   "channel": "@노베에서인서울",
+   "views": 1334,
+   "likes": 70
   },
   {
    "id": "IfrcTtnJjxo",
    "title": "제 꿈은 한국 교육을 바꾸는 것입니다",
    "short": false,
    "published": "2026-11-09T17:12:57+00:00",
-   "channel": "@philoleee"
+   "channel": "@philoleee",
+   "views": 3046,
+   "likes": 12
   },
   {
    "id": "8ZtJIBZjHBg",
    "title": "ai 1주일간 직접 써본 후기",
    "short": false,
    "published": "2026-11-09T17:12:51+00:00",
-   "channel": "@philoleee"
+   "channel": "@philoleee",
+   "views": 174,
+   "likes": 1
   },
   {
    "id": "bYUHZw5v86Y",
    "title": "공부 처음이라면 이 두가지만 신경쓰세요",
    "short": false,
    "published": "2026-11-09T09:00:27+00:00",
-   "channel": "@노베에서인서울"
+   "channel": "@노베에서인서울",
+   "views": 2560,
+   "likes": 61
   },
   {
    "id": "mbL-RF9vVF8",
    "title": "내신 영어 공부법",
    "short": false,
    "published": "2026-09-09T05:45:24+00:00",
-   "channel": "@노베에서인서울"
+   "channel": "@노베에서인서울",
+   "views": 24506,
+   "likes": 717
   },
   {
    "id": "3O414OrDqpA",
    "title": "내신 국어 공부법",
    "short": false,
    "published": "2026-09-03T15:00:35+00:00",
-   "channel": "@노베에서인서울"
+   "channel": "@노베에서인서울",
+   "views": 41959,
+   "likes": 1263
   },
   {
    "id": "jhWO3KDOT0s",
    "title": "공부효율 100% 플래너 사용법",
    "short": false,
    "published": "2026-09-01T05:04:38+00:00",
-   "channel": "@노베에서인서울"
+   "channel": "@노베에서인서울",
+   "views": 13727,
+   "likes": 283
   },
   {
    "id": "JtqI2QTAIG0",
    "title": "노베가 사교육없이 혼자 서울대 정시를 뚫은 방법",
    "short": false,
    "published": "2026-08-25T08:15:30+00:00",
-   "channel": "@노베에서인서울"
+   "channel": "@노베에서인서울",
+   "views": 10279,
+   "likes": 260
   },
   {
    "id": "ce_l6JXRfEs",
    "title": "노베도 인서울 가게 해주는 개사기급 마인드셋",
    "short": false,
    "published": "2026-08-09T10:35:00+00:00",
-   "channel": "@노베에서인서울"
+   "channel": "@노베에서인서울",
+   "views": 10228,
+   "likes": 524
   },
   {
    "id": "f4ejx1mArUI",
    "title": "노베 고1들이 여름방학에 가장 많이 하는 실수",
    "short": false,
    "published": "2026-07-15T17:15:28+00:00",
-   "channel": "@노베에서인서울"
+   "channel": "@노베에서인서울",
+   "views": 86386,
+   "likes": 3131
   },
   {
    "id": "e7O7C310D9o",
    "title": "의식적인 노력을 1년만 하면 된다",
    "short": false,
    "published": "2026-07-10T05:40:10+00:00",
-   "channel": "@노베에서인서울"
+   "channel": "@노베에서인서울",
+   "views": 5649,
+   "likes": 319
   },
   {
    "id": "RPDDwlP-mD4",
    "title": "노베에서 인서울님의 실시간 스트림",
    "short": false,
    "published": "2026-07-05T16:17:43+00:00",
-   "channel": "@노베에서인서울"
+   "channel": "@노베에서인서울",
+   "views": 0,
+   "likes": 0
   },
   {
    "id": "djUCEdm68DI",
    "title": "7월에는 이거 4개만 하세요",
    "short": false,
    "published": "2026-07-02T07:40:28+00:00",
-   "channel": "@노베에서인서울"
+   "channel": "@노베에서인서울",
+   "views": 1518,
+   "likes": 109
   },
   {
    "id": "ch5o-z96dtc",
    "title": "현대사회는 불안하다",
    "short": false,
    "published": "2026-06-30T20:22:57+00:00",
-   "channel": "@philoleee"
+   "channel": "@philoleee",
+   "views": 311,
+   "likes": 14
   },
   {
    "id": "XhrAETGAvTI",
    "title": "꼭 인서울을 해야할까",
    "short": false,
    "published": "2026-06-22T17:54:12+00:00",
-   "channel": "@노베에서인서울"
+   "channel": "@노베에서인서울",
+   "views": 27559,
+   "likes": 572
   },
   {
    "id": "XA4FPlkMrIg",
    "title": "기말고사 1주일 남았는데 아무것도 안했을 때 보는 영상",
    "short": false,
    "published": "2026-06-21T15:10:58+00:00",
-   "channel": "@노베에서인서울"
+   "channel": "@노베에서인서울",
+   "views": 80626,
+   "likes": 2968
   },
   {
    "id": "sjXVk5qLgm0",
    "title": "독립의 3단계",
    "short": false,
    "published": "2026-06-17T18:04:56+00:00",
-   "channel": "@philoleee"
+   "channel": "@philoleee",
+   "views": 47,
+   "likes": 5
   },
   {
    "id": "1rC3qmPsUbk",
    "title": "근황토크",
    "short": false,
    "published": "2026-06-13T15:19:44+00:00",
-   "channel": "@philoleee"
+   "channel": "@philoleee",
+   "views": 309,
+   "likes": 13
   },
   {
    "id": "JHnm878vCO8",
    "title": "사는게 힘드네요",
    "short": false,
    "published": "2026-06-13T15:12:15+00:00",
-   "channel": "@philoleee"
+   "channel": "@philoleee",
+   "views": 0,
+   "likes": 0
   },
   {
    "id": "wts9WcFgl1c",
    "title": "15개 이상이면 ㅇㅈ",
    "short": false,
    "published": "2026-06-13T10:32:23+00:00",
-   "channel": "@노베에서인서울"
+   "channel": "@노베에서인서울",
+   "views": 32987,
+   "likes": 1794
   },
   {
    "id": "CvrxQGfd_jU",
    "title": "취미로 수학공부하는법",
    "short": false,
    "published": "2026-06-12T14:29:08+00:00",
-   "channel": "@pianiko"
+   "channel": "@pianiko",
+   "views": 288,
+   "likes": 3
   },
   {
    "id": "jPwtlT0ory0",
    "title": "내신 수학 공부법",
    "short": false,
    "published": "2026-06-05T06:02:01+00:00",
-   "channel": "@노베에서인서울"
+   "channel": "@노베에서인서울",
+   "views": 69084,
+   "likes": 3994
   },
   {
    "id": "TzRl6b0Og9k",
    "title": "독립일지 15화",
    "short": true,
    "published": "2026-05-28T09:44:32+00:00",
-   "channel": "@philoleee"
+   "channel": "@philoleee",
+   "views": 59937,
+   "likes": 555
   },
   {
    "id": "gcAIpX0pv0o",
    "title": "독립일지 14화",
    "short": true,
    "published": "2026-05-15T00:46:21+00:00",
-   "channel": "@philoleee"
+   "channel": "@philoleee",
+   "views": 47379,
+   "likes": 540
   },
   {
    "id": "z8CXWmIuXNA",
    "title": "독립일지 13화",
    "short": true,
    "published": "2026-05-01T12:02:00+00:00",
-   "channel": "@philoleee"
+   "channel": "@philoleee",
+   "views": 47173,
+   "likes": 472
   },
   {
    "id": "42N-nf4tT4Y",
    "title": "독립일지 12화",
    "short": true,
    "published": "2026-05-01T09:00:10+00:00",
-   "channel": "@philoleee"
+   "channel": "@philoleee",
+   "views": 49368,
+   "likes": 412
   },
   {
    "id": "V-xxjyb7KGU",
    "title": "독립일지 11화",
    "short": true,
    "published": "2026-04-30T23:42:54+00:00",
-   "channel": "@philoleee"
+   "channel": "@philoleee",
+   "views": 620763,
+   "likes": 4024
   },
   {
    "id": "ZOMLoqWMugg",
    "title": "독립일지 10화",
    "short": true,
    "published": "2026-04-24T21:45:51+00:00",
-   "channel": "@philoleee"
+   "channel": "@philoleee",
+   "views": 85746,
+   "likes": 541
   },
   {
    "id": "YvxFwqrAvOA",
    "title": "2022 양산남부고 전교회장 연설 연습",
    "short": false,
    "published": "2026-04-18T18:01:06+00:00",
-   "channel": "@pianiko"
+   "channel": "@pianiko",
+   "views": 78,
+   "likes": 1
   },
   {
    "id": "w9pyHg8Snf0",
    "title": "전설의 전교꼴지의 서울대 도전 계획영상.",
    "short": false,
    "published": "2026-04-18T18:01:02+00:00",
-   "channel": "@pianiko"
+   "channel": "@pianiko",
+   "views": 737,
+   "likes": 10
   },
   {
    "id": "2OAYgvkieTw",
    "title": "해냈어요.",
    "short": false,
    "published": "2026-04-18T18:00:31+00:00",
-   "channel": "@pianiko"
+   "channel": "@pianiko",
+   "views": 56,
+   "likes": 1
   },
   {
    "id": "QxZucVFetFY",
    "title": "내 나이 적응하는 법",
    "short": false,
    "published": "2026-03-17T01:48:44+00:00",
-   "channel": "@pianiko"
+   "channel": "@pianiko",
+   "views": 94,
+   "likes": 3
   },
   {
    "id": "MJR-fdepukY",
    "title": "내 나이, 스물셋",
    "short": false,
    "published": "2026-03-17T01:47:03+00:00",
-   "channel": "@pianiko"
+   "channel": "@pianiko",
+   "views": 54,
+   "likes": 3
   },
   {
    "id": "aqj7HMfY5CE",
    "title": "전교꼴지에서 전교2등하는 법",
    "short": false,
    "published": "2026-03-17T01:45:41+00:00",
-   "channel": "@pianiko"
+   "channel": "@pianiko",
+   "views": 29,
+   "likes": 1
   },
   {
    "id": "CCaIzTtnIZs",
    "title": "책을 읽어야 하는 진짜 이유",
    "short": false,
    "published": "2026-02-21T13:09:26+00:00",
-   "channel": "@pianiko"
+   "channel": "@pianiko",
+   "views": 52,
+   "likes": 3
   },
   {
    "id": "ECWCWjiRX9I",
    "title": "남자 둘이서 노는 영상",
    "short": false,
    "published": "2025-03-01T20:19:34+00:00",
-   "channel": "@pianiko"
+   "channel": "@pianiko",
+   "views": 110,
+   "likes": 9
   },
   {
    "id": "WDf9e24fjWI",
    "title": "드럼+랩 조합 ㄷㄷ",
    "short": true,
    "published": "2025-01-01T16:39:26+00:00",
-   "channel": "@pianiko"
+   "channel": "@pianiko",
+   "views": 578,
+   "likes": 5
   },
   {
    "id": "zrvWErFxuus",
    "title": "필로소힙",
    "short": false,
    "published": "2025-01-01T15:57:10+00:00",
-   "channel": "@pianiko"
+   "channel": "@pianiko",
+   "views": 68,
+   "likes": 3
   },
   {
    "id": "HciNATuSN_k",
    "title": "재즈 머니 공연 영상",
    "short": false,
    "published": "2025-01-01T15:34:29+00:00",
-   "channel": "@pianiko"
+   "channel": "@pianiko",
+   "views": 89,
+   "likes": 3
   },
   {
    "id": "afoLvuhiqzI",
    "title": "11/13 연습",
    "short": false,
    "published": "2024-12-31T04:37:01+00:00",
-   "channel": "@pianiko"
+   "channel": "@pianiko",
+   "views": 57,
+   "likes": 5
   },
   {
    "id": "VJckMfxt_u8",
    "title": "11/6 연습",
    "short": false,
    "published": "2024-12-31T04:10:32+00:00",
-   "channel": "@pianiko"
+   "channel": "@pianiko",
+   "views": 50,
+   "likes": 5
   },
   {
    "id": "VMj1gKkhimY",
    "title": "세특 어떻게 써야할지 모르겠으면 보세요",
    "short": false,
    "published": "2024-10-01T17:07:37+00:00",
-   "channel": "@pianiko"
+   "channel": "@pianiko",
+   "views": 135,
+   "likes": 2
   }
  ]
 }
