@@ -164,6 +164,23 @@ a.card:hover{border:0;background:var(--line)}
 footer{border:0}
 .lnk{color:var(--mute)}
 :focus-visible{outline:2px solid var(--acc)}
+
+.stats h2{margin:28px 0 10px}
+.sn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.sn div{background:var(--soft);border-radius:14px;padding:14px}
+.sn b{display:block;font-size:clamp(18px,5.4vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.sn span{font-size:13px;color:var(--mute)}
+.sg{background:var(--soft);border-radius:12px;overflow:hidden}
+.sr{display:flex;gap:12px;align-items:center;padding:10px 14px;border-top:.5px solid var(--line);text-decoration:none;color:inherit}
+.sr:first-child{border-top:0}
+.sr img{width:64px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;flex:none;background:var(--line)}
+.sr .gr{flex:1 1 auto;min-width:0}
+.sr .gr b{display:block;font-weight:500;font-size:15px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr span{font-size:13px;color:var(--mute)}
+.sr .rt{text-align:right;flex:none}
+.sr .rt b{display:block;font-weight:600;font-size:16px}
+.sc{font-size:13px;color:var(--mute);margin:10px 4px 0}
+#statstab[hidden]{display:none}#statstab{padding:0}.stats{padding-top:16px}
 </style></head><body>
 <div id="app"><main><header><h1>필로리</h1></header></main></div>
 <script id="cfg" type="application/json">{"v":1,"name":"필로리","intro":"Philosopher Lee","sections":[{"id":"cal","kind":"cal","title":"달력","show":true,"accounts":[],"items":[]},{"id":"video","kind":"video","title":"영상","show":true,"accounts":[{"label":"YouTube @pianiko","url":"https://www.youtube.com/@pianiko"},{"label":"YouTube @philoleee","url":"https://www.youtube.com/@philoleee"},{"label":"YouTube @노베에서인서울","url":"https://www.youtube.com/@노베에서인서울"}],"projects":[],"items":[]},{"id":"insta","kind":"insta","title":"인스타그램","show":true,"accounts":[{"label":"Instagram @philoleeee","url":"https://www.instagram.com/philoleeee/","avatar":"avatars/yt0.jpg"}],"items":[]},{"id":"blog","kind":"blog","title":"글","show":true,"accounts":[{"label":"블로그 philoleee","url":"https://blog.naver.com/philoleee"},{"label":"블로그 nobase_inseoul","url":"https://blog.naver.com/nobase_inseoul"}],"items":[]},{"id":"made","kind":"made","title":"만든 것","show":true,"accounts":[],"items":[]}]}</script>
@@ -506,10 +523,11 @@ document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.
 
 function stripFeed(c){c=JSON.parse(JSON.stringify(c));c.sections.forEach(s=>{s.items=s.items.filter(i=>!i.feed)});return c}
 function forPublic(c){c=stripFeed(c);c.sections.forEach(s=>{if(s.kind==='made')s.items=s.items.filter(i=>i.vis==='public')});return c}
+let VUPD='';
 function mergeFeed(list){
   const s=cfg.sections.find(x=>x.kind==='video');if(!s||!Array.isArray(list))return;
   const seen=new Set([...s.items,...(s.projects||[]).flatMap(p=>p.items)].map(i=>ytId(i.url)));
-  list.forEach(v=>{if(v&&/^[\w-]{11}$/.test(v.id)&&!seen.has(v.id)){seen.add(v.id);s.items.push({url:'https://www.youtube.com/watch?v='+v.id,title:String(v.title||''),ch:String(v.channel||''),short:!!v.short,date:String(v.published||''),feed:1})}});
+  list.forEach(v=>{if(v&&/^[\w-]{11}$/.test(v.id)&&!seen.has(v.id)){seen.add(v.id);s.items.push({url:'https://www.youtube.com/watch?v='+v.id,title:String(v.title||''),ch:String(v.channel||''),short:!!v.short,date:String(v.published||''),views:Number.isFinite(v.views)?v.views:null,likes:Number.isFinite(v.likes)?v.likes:null,feed:1})}});
 }
 function mergeBlogs(list){
   const s=cfg.sections.find(x=>x.kind==='blog');if(!s||!Array.isArray(list))return;
@@ -519,10 +537,10 @@ function mergeBlogs(list){
 async function loadHosted(){
   if(!SNAP){try{const r=await fetch('config.json',{cache:'no-store'});if(r.ok)cfg=await r.json()}catch(e){}}
   if(!SNAP&&location.hash==='#edit'&&!cfg.locked){try{const l=localStorage.getItem('hub-cfg'),at=+localStorage.getItem('hub-cfg-at')||0;if(l&&(!at||Date.now()-at<6e5))cfg=stripFeed(JSON.parse(l))}catch(e){}}
-  try{const r=await fetch('videos.json',{cache:'no-store'});if(r.ok)mergeFeed((await r.json()).videos)}catch(e){}
+  try{const r=await fetch('videos.json',{cache:'no-store'});if(r.ok){const j=await r.json();VUPD=j.updated||'';mergeFeed(j.videos)}}catch(e){}
   try{const r=await fetch('blogs.json',{cache:'no-store'});if(r.ok)mergeBlogs((await r.json()).posts)}catch(e){}
   try{const r=await fetch('profiles.json',{cache:'no-store'});if(r.ok)PROF=await r.json()}catch(e){}
-  view();
+  view();refreshStats();
 }
 const HUB='';
 const HUBCSS=`
@@ -629,20 +647,41 @@ function pubHub(){
   const ms=cfg.sections.find(s=>s.kind==='made'),L=(ms?ms.items:[]).filter(i=>!i.hide&&safe(i.url)&&i.vis==='public').sort((a,b)=>(dayOf(b.date)<dayOf(a.date))?-1:1);
   return `<main><h2>사이트</h2>${L.length?`<div class="grid">${L.map(i=>`<a class="card" href="${esc(i.url)}" target="_blank" rel="noopener"><b>${esc(i.title||'')}</b>${i.desc?`<p>${esc(i.desc)}</p>`:''}<small>${esc(dayOf(i.date))} ↗</small></a>`).join('')}</div>`:''}</main>`;
 }
+function refreshStats(){const s=document.getElementById('statstab');if(s&&!s.hidden)s.innerHTML=statsHtml()}
+const nf=n=>Number(n||0).toLocaleString('ko-KR');
+function statsHtml(){
+  const vs=cfg.sections.find(s=>s.kind==='video'),bs=cfg.sections.find(s=>s.kind==='blog'),is=cfg.sections.find(s=>s.kind==='insta');
+  const V=(vs?[...vs.items,...(vs.projects||[]).flatMap(p=>p.items)]:[]).filter(i=>!i.hide&&typeof i.views==='number');
+  const sum=(L,k)=>L.reduce((a,i)=>a+(i[k]||0),0);
+  const chs=[...new Set(V.map(i=>i.ch))].filter(Boolean);
+  const top=[...V].sort((a,b)=>b.views-a.views).slice(0,5);
+  const B=bs?bs.items.filter(i=>!i.hide):[];const d30=new Date(Date.now()-30*864e5),lim=d30.getFullYear()+'-'+pad(d30.getMonth()+1)+'-'+pad(d30.getDate());
+  const recent=B.filter(i=>{const d=dayOf(i.date);return d&&d>=lim}).length;
+  const I=is?is.items.filter(i=>!i.hide).length:0;
+  let when='';if(VUPD){const t=new Date(VUPD);if(!isNaN(t)){const hr=t.getHours();when=`${t.getMonth()+1}월 ${t.getDate()}일 ${hr<12?'오전':'오후'} ${hr%12||12}시 기준`}}
+  const thumb=i=>{const id=ytId(i.url);return id?(SNAP?`thumbs/${id}.jpg`:`https://i.ytimg.com/vi/${id}/mqdefault.jpg`):''};
+  return `<main class="stats"><h2>유튜브</h2>${V.length?`<div class="sn"><div><b>${nf(sum(V,'views'))}</b><span>조회수</span></div><div><b>${nf(sum(V,'likes'))}</b><span>좋아요</span></div><div><b>${nf(V.length)}</b><span>영상</span></div></div>
+  <div class="sg">${chs.map(c=>{const L=V.filter(i=>i.ch===c);return `<div class="sr"><div class="gr"><b>${esc(c)}</b><span>영상 ${nf(L.length)}개</span></div><div class="rt"><b>${nf(sum(L,'views'))}</b><span>조회수 · 좋아요 ${nf(sum(L,'likes'))}</span></div></div>`}).join('')}</div>
+  <p class="sc">인기 영상</p><div class="sg">${top.map(i=>`<a class="sr" href="${esc(i.url)}" target="_blank" rel="noopener">${thumb(i)?`<img src="${esc(thumb(i))}" alt="" loading="lazy" onerror="this.remove()">`:''}<div class="gr"><b>${esc(i.title||'영상')}</b><span>${esc(i.ch||'')}</span></div><div class="rt"><b>${nf(i.views)}</b><span>좋아요 ${nf(i.likes)}</span></div></a>`).join('')}</div>`:'<p class="sc">아직 가져온 숫자가 없어요.</p>'}
+  <h2>블로그</h2><div class="sg"><div class="sr"><div class="gr"><b>글 ${nf(B.length)}개</b><span>최근 30일 ${nf(recent)}개</span></div></div></div><p class="sc">네이버는 조회수와 댓글 수를 로그인 없이는 내주지 않아요.</p>
+  <h2>인스타그램</h2><div class="sg"><div class="sr"><div class="gr"><b>게시물 ${nf(I)}개</b><span>조회수, 좋아요, 댓글은 계정을 연결해야 가져와요</span></div></div></div>
+  ${when?`<p class="sc">${when}. 한 시간마다 새로 가져와요.</p>`:''}</main>`;
+}
 function tabs(){
   if(document.getElementById('tabs'))return;
   const nav=document.createElement('nav');nav.id='tabs';nav.setAttribute('aria-label','탭');
-  nav.innerHTML='<div class="tg"><button data-tab="home" aria-pressed="true">홈</button><button data-tab="hub" aria-pressed="false">저장소</button></div>';
+  nav.innerHTML='<div class="tg"><button data-tab="home" aria-pressed="true">홈</button><button data-tab="stats" aria-pressed="false">통계</button><button data-tab="hub" aria-pressed="false">저장소</button></div>';
   document.body.insertBefore(nav,app);
   const hub=document.createElement('section');hub.id='hubtab';hub.hidden=true;hub.title='필로리의 사이트 저장소';
-  hub.innerHTML='';
-  app.after(hub);let done=0;
-  nav.addEventListener('click',async e=>{const b=e.target.closest('[data-tab]');if(!b)return;const h=b.dataset.tab==='hub';
-    nav.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',x===b));app.hidden=h;hub.hidden=!h;
-    if(h&&!done&&!SNAP){done=1;hub.innerHTML=pubHub()}
-    if(h&&!done){done=1;try{await hubMount(hub)}catch(err){hub.textContent='저장소를 불러오지 못했어요.'}}
-    if(!h&&location.hash==='#hub')history.replaceState(null,'',location.pathname);});
+  const st=document.createElement('section');st.id='statstab';st.hidden=true;
+  app.after(st);st.after(hub);let done=0;
+  nav.addEventListener('click',async e=>{const b=e.target.closest('[data-tab]');if(!b)return;const t=b.dataset.tab;
+    nav.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',x===b));app.hidden=t!=='home';st.hidden=t!=='stats';hub.hidden=t!=='hub';
+    if(t==='stats')st.innerHTML=statsHtml();
+    if(t==='hub'&&!done){done=1;if(SNAP){try{await hubMount(hub)}catch(err){hub.textContent='저장소를 불러오지 못했어요.'}}else hub.innerHTML=pubHub()}
+    if(t!=='hub'&&location.hash==='#hub')history.replaceState(null,'',location.pathname);});
   if(SNAP&&location.hash==='#hub')nav.querySelector('[data-tab=hub]').click();
+  if(location.hash==='#stats')nav.querySelector('[data-tab=stats]').click();
 }
 function watchGone(){(async()=>{let d=null;try{d=await window.claude?.use?.('db')}catch(e){}if(!d)return;
   d.collection('status').onSnapshot(snap=>{const nx=new Set();snap.docs.forEach(x=>{if(x.data()?.s==='gone')nx.add(x.id)});
