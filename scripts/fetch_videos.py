@@ -1,5 +1,5 @@
 """Fetch the newest videos of the owner's YouTube channels from their public feeds and keep a growing list in videos.json."""
-import datetime, json, re, sys, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+import datetime, json, os, re, sys, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from pathlib import Path
 
 CHANNELS = {
@@ -57,6 +57,24 @@ def main():
             print("failed", handle, ex, file=sys.stderr)
     if not ok:
         sys.exit(1)
+    # 키(YOUTUBE_API_KEY)가 있으면 댓글 수와 정확한 숫자를 더 가져와요. 없으면 그냥 건너뛰어요.
+    key = os.environ.get("YOUTUBE_API_KEY", "").strip()
+    if key:
+        ids = list(old.keys())
+        for i in range(0, len(ids), 50):
+            try:
+                url = "https://www.googleapis.com/youtube/v3/videos?part=statistics&id=" + ",".join(ids[i:i + 50]) + "&key=" + urllib.parse.quote(key)
+                for it in json.loads(get(url).decode("utf-8")).get("items", []):
+                    s = it.get("statistics", {})
+                    v = old.get(it["id"])
+                    if v is None:
+                        continue
+                    for src, dst in (("viewCount", "views"), ("likeCount", "likes"), ("commentCount", "comments")):
+                        if str(s.get(src, "")).isdigit():
+                            v[dst] = int(s[src])
+            except Exception as ex:
+                print("api failed", type(ex).__name__, file=sys.stderr)
+                break
     vids = sorted(old.values(), key=lambda v: v.get("published", ""), reverse=True)
     OUT.write_text(json.dumps({"updated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "videos": vids}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(len(vids), "videos")
