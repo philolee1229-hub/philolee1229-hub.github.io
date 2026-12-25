@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T11:53:40Z",
+ "updated": "2026-12-25T13:10:52Z",
  "videos": [
   {
    "id": "Pld99pJCmIk",
@@ -34,7 +34,7 @@
    "short": false,
    "published": "2026-11-10T19:03:50+00:00",
    "channel": "@노베에서인서울",
-   "views": 1489,
+   "views": 1492,
    "likes": 71
   },
   {
@@ -88,7 +88,7 @@
    "short": false,
    "published": "2026-09-01T05:04:38+00:00",
    "channel": "@노베에서인서울",
-   "views": 13997,
+   "views": 14006,
    "likes": 288
   },
   {
@@ -115,8 +115,8 @@
    "short": false,
    "published": "2026-07-15T17:15:28+00:00",
    "channel": "@노베에서인서울",
-   "views": 106258,
-   "likes": 3413
+   "views": 106409,
+   "likes": 3415
   },
   {
    "id": "e7O7C310D9o",
@@ -205,8 +205,8 @@
    "short": false,
    "published": "2026-06-13T10:32:23+00:00",
    "channel": "@노베에서인서울",
-   "views": 33707,
-   "likes": 1808
+   "views": 33831,
+   "likes": 1807
   },
   {
    "id": "CvrxQGfd_jU",
@@ -405,6 +405,15 @@
    "channel": "@pianiko",
    "views": 135,
    "likes": 2
+  },
+  {
+   "id": "A_OIsSvmQAw",
+   "title": "세특으로 대학가는 법",
+   "short": false,
+   "published": "2024-09-25T16:46:41+00:00",
+   "channel": "@pianiko",
+   "views": 387,
+   "likes": 4
   }
  ]
 }
